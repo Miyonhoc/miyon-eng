@@ -21,6 +21,9 @@ body{background-color:var(--bg);background-image:radial-gradient(circle,color-mi
 .hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:6px;background:linear-gradient(135deg,#ffe0ef,#f1e8ff 60%,#e3f4ff);border-radius:32px;padding:20px 24px;color:var(--deep);border:3px solid #ffd0e6}
 .hero h2{font-size:clamp(32px,5vw,46px);color:var(--deep)}.hero .sub{color:#8a5f86}
 .hero svg{width:100%;max-width:460px;height:auto;max-height:230px;display:block;margin:0 auto}
+.love{cursor:pointer;transform-box:fill-box;transform-origin:center}.love:focus{outline:none}.love:focus-visible rect{stroke:#e8466b}
+.love.pulse{animation:lovep .6s ease}@keyframes lovep{40%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.love.pulse{animation:none}}
 .diary{background:var(--card);border:3px dashed #ffb3d4;border-radius:28px;padding:16px 18px}
 .diary label{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
 .dq-ic{font-size:clamp(28px,4.4vw,36px);line-height:1.1;flex:none}
@@ -38,7 +41,8 @@ body{background-color:var(--bg);background-image:radial-gradient(circle,color-mi
 .lockic{font-size:60px;line-height:1.1}
 @media (max-height:760px){.pad{grid-template-columns:repeat(3,minmax(0,58px));gap:8px 14px}.key{height:58px;font-size:24px}.lockic{font-size:30px}.lockcard{margin-top:6px!important;padding-top:10px!important;padding-bottom:12px!important}.lockcard .q{margin:2px 0}}
 .lockcard .fb{font-size:16px;min-height:0;margin:6px 0}
-@media (max-width:600px){.head.phead h2{order:3;flex:1 1 100%}.phead #relock{margin-left:auto}}
+@media (max-width:600px){.head.phead h2{order:3;flex:1 1 100%;font-size:24px}.phead #relock,.phead .pill{margin-left:auto}
+  .qgrid{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.qn{height:32px;font-size:13px;border-radius:8px}}
 .key:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
 .cf{position:fixed;left:50%;top:50%;font-size:30px;pointer-events:none;z-index:20;animation:cf 1.1s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.3);opacity:0}}
@@ -120,6 +124,46 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .rule th,.rule td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 .chant{font-size:22px;line-height:1.6;text-align:center;font-weight:700}
 .hl{color:var(--pink);text-decoration:underline}
+.gsec{margin-top:16px}.gsec h3{font-size:22px;margin:0 0 6px}.gsec>p{margin:4px 0 8px}.gsec .tip{font-size:14px;opacity:.7;margin:8px 0 0}
+.lad{display:grid;gap:8px;margin-top:8px}.lad button{display:flex;align-items:center;gap:10px;background:none;padding:0;text-align:left;font:inherit;color:inherit;width:100%}
+.lbar{width:var(--w);min-width:260px;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:14px;color:#3a1f38;font-size:18px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.lbar i{font-style:normal;font-size:15px;flex:1}.lbar span{font-weight:800;font-size:15px;opacity:.75}
+.pairs{display:grid;gap:10px}.pair{display:grid;gap:4px;padding:10px 12px;background:var(--tint);border-radius:14px}
+.pair button{background:none;padding:2px 0;text-align:left;font:inherit;color:inherit;font-size:17px}.pair .he b{color:#e8466b;font-weight:900}
+.pair button:not(.he){opacity:.8}
+.bgrp{margin-top:12px}.bgrp h4{margin:0 0 6px;font-size:17px}.bgrp h4 small{font-weight:600;opacity:.75;font-size:14px}
+.pct{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75em;color:#3a1f38;vertical-align:middle}
+@media (max-width:600px){.lbar{width:100%;min-width:0;font-size:17px}}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:12px}
+.qn{height:38px;border-radius:10px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:15px;color:var(--soft)}
+.qn.done{background:#bff0d1;border-color:#7fdc9f;color:#245c3a}.qn.cur{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink);color:var(--ink)}
+.sr{display:none}.tbl .rule th,.tbl .rule td{white-space:normal}.tbl .rule th{min-width:110px}
+.clocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
+.ck{background:var(--tint);border-radius:18px;padding:10px 8px;display:grid;justify-items:center;gap:4px;text-align:center;font:inherit;color:inherit}
+.ck b{font-size:17px;line-height:1.2}.ck small{font-size:13px;color:var(--soft)}
+.q .clk{display:block;margin:0 auto 6px}
+.pair.dl .qq{font-weight:800;opacity:1}.pair.dl .neg{opacity:.85}.pair.dl .neg b{color:#7a4fd0;font-weight:900}
+.qn.bad{background:#ffd0d6;border-color:#ff9aa8;color:#8a2a3a}
+.opt.glow{animation:glow .9s ease-in-out 2;position:relative;z-index:1}
+@keyframes glow{0%,100%{box-shadow:0 0 0 3px var(--pink),0 0 14px 3px rgba(255,95,162,.55)}50%{box-shadow:0 0 0 5px #ffd36e,0 0 30px 10px rgba(255,205,90,.9)}}
+@media (prefers-reduced-motion:reduce){.opt.glow{animation:none;box-shadow:0 0 0 4px #ffd36e}}
+.sent.ok{border-color:var(--good);border-style:solid}.sent.no{border-color:var(--bad);border-style:solid}
+.enc{font-weight:700;font-size:18px;background:var(--tint);border-radius:16px;padding:12px 14px;margin:10px auto;max-width:520px}
+.qno{margin:0;font-weight:800;color:var(--soft);font-size:15px}
+.opt.sel{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 16%,var(--card));box-shadow:0 0 0 2px var(--pink)}
+.snav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.snav .btn[disabled]{opacity:.35}
+.btn.big{min-height:64px;font-size:22px;padding:0 34px;display:block;margin:0 auto}
+.winp{display:block;width:100%;max-width:440px;margin:6px auto 0;font:800 28px "Baloo 2",Nunito,sans-serif;text-align:center;color:var(--ink);background:var(--tint);border:3px solid var(--line);border-radius:16px;padding:10px 14px}
+.winp:focus{outline:none;border-color:var(--pink)}.winp.r{border-color:var(--good)}.winp.w{border-color:var(--bad)}
+.whint{text-align:center;font:800 24px "Baloo 2";letter-spacing:2px;margin:10px 0 4px}.whint small{font:600 14px Nunito;letter-spacing:0;color:var(--soft)}
+.wq{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:6px}
+.patt{display:inline-block;font:800 28px "Baloo 2";letter-spacing:4px;color:var(--ink);margin-top:4px}
+.score{font:800 64px "Baloo 2";margin:4px 0 0;line-height:1}.score small{font-size:30px;color:var(--soft)}
+.rlist{display:grid;gap:8px;margin-top:10px}.ritem{padding:8px 12px;border-radius:12px;background:var(--tint);font-size:15px}.ritem.no{background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.ritem span{color:var(--soft)}.good{color:var(--good)}
+.pres{background:var(--tint);border-radius:14px;padding:10px 12px}.prow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;font-size:15px}
+.badge{padding:3px 10px;border-radius:99px;font-weight:800;color:#3a1f38}
+.pres details{margin-top:6px}.pres summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--soft)}.pres .ritem{margin-top:6px}
 .mic{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#ff8cc0,#b38bff);color:#fff;font-size:46px;display:inline-grid;place-items:center;box-shadow:0 6px 0 #9a5fd6}
 .card{border-radius:28px}
 .pic{filter:drop-shadow(0 6px 0 rgba(255,143,190,.35))}
@@ -151,27 +195,53 @@ const U=[
 {id:5,t:"A naughty monkey!",vi:"Chú khỉ nghịch ngợm",c:"#ffb994",ic:"🐒",own:true,
 w:[["monkey","🐒","con khỉ","The monkey can climb trees."],["bear","🐻","con gấu","The bear is big and brown."],["lion","🦁","sư tử","The lion can run fast."],["kangaroo","🦘","chuột túi","A kangaroo can jump very high."],["panda","🐼","gấu trúc","The panda is black and white."],["parrot","🦜","con vẹt","My parrot can talk!"],["penguin","🐧","chim cánh cụt","A penguin can swim, but it can't fly."],["dolphin","🐬","cá heo","Dolphins can swim and jump."],["whale","🐳","cá voi","The whale is very, very big."],["shark","🦈","cá mập","The shark has got big teeth."],["bat","🦇","con dơi","A bat can fly at night."],["giraffe","🦒","hươu cao cổ","The giraffe has got a long neck."]],
 g:{name:"can / can't",rule:"Dùng <b>can</b> để nói ai/con gì <b>làm được</b> việc gì, <b>can't</b> (= cannot) là <b>không làm được</b>. Sau can/can't, động từ <b>giữ nguyên</b> (không thêm s).",tbl:[["Khẳng định","A kangaroo <b>can</b> jump."],["Phủ định","A penguin <b>can't</b> fly."],["Câu hỏi","<b>Can</b> a parrot talk? – Yes, it <b>can</b>. / No, it <b>can't</b>."]],ex:["A kangaroo can jump.","A penguin can't fly.","Can a parrot talk? Yes, it can."],
-items:[["A dolphin ___ swim.",["can","can't"],0],["A whale ___ fly.",["can","can't"],1],["A monkey can ___ trees.",["climb","climbs"],0],["___ a parrot talk? Yes, it can.",["Can","Is"],0],["Can a bat fly? Yes, it ___.",["can","can't"],0],["A lion ___ run fast.",["can","can't"],0]],
-arr:[["A","penguin","can't","fly."],["Can","a","bear","swim?"],["The","monkey","can","climb."]]},
+items:[["A dolphin ___ swim.",["can","can't"],0],["A whale ___ fly.",["can","can't"],1],["A monkey can ___ trees.",["climb","climbs"],0],["___ a parrot talk? Yes, it can.",["Can","Is"],0],["Can a bat fly? Yes, it ___.",["can","can't"],0],["A lion ___ run fast.",["can","can't"],0],
+["A fish ___ walk.",["can","can't"],1],["A bird ___ fly.",["can","can't"],0],["A kangaroo can ___ very high.",["jump","jumps"],0],["A shark ___ climb trees.",["can","can't"],1],["A giraffe ___ eat leaves from tall trees.",["can","can't"],0],["___ a panda climb? Yes, it can.",["Can","Does"],0],["Can a whale fly? No, it ___.",["can","can't"],1],["Can a parrot talk? ___, it can.",["Yes","No"],0],["Can a lion swim? No, it ___.",["can","can't"],1],["I can ___ a bike.",["ride","rides"],0],["She can ___ very well.",["sing","sings"],0],["My baby brother ___ swim. He's only one!",["can","can't"],1],["A dolphin can ___.",["jump","jumping"],0],["Monkeys ___ climb trees.",["can","cans"],0],["___ you swim? Yes, I can.",["Can","Are"],0],["Can you fly? No, I ___.",["can","can't"],1],["A bat can fly ___ night.",["at","in"],0],["A bear ___ run fast.",["can","can't"],0],["A whale ___ walk.",["can","can't"],1],["He can ___ English.",["speak","speaks"],0]],
+arr:[["A","penguin","can't","fly."],["Can","a","bear","swim?"],["The","monkey","can","climb."],["A","kangaroo","can","jump."],["Can","you","swim?"],["A","whale","can't","walk."],["Yes,","it","can."],["My","parrot","can","talk."]]},
 p:{s:"/iː/",sp:["ee","ea"],w:["green","tree","sea","sheep","eat","sleep","three","teacher"],ch:["I see a green tree,","I see the blue sea.","Three sheep eat and eat,","Then under the tree they sleep."]}},
 {id:6,t:"Jim's day",vi:"Một ngày của Jim",c:"#c9b0ff",ic:"⏰",own:true,
 w:[["get up","⏰","thức dậy","I get up at seven o'clock."],["get dressed","👕","mặc quần áo","I get dressed for school."],["brush my teeth","🪥","đánh răng","I brush my teeth every morning."],["have breakfast","🥣","ăn sáng","I have breakfast with my family."],["go to school","🏫","đi học","I go to school by bus."],["have lunch","🍱","ăn trưa","We have lunch at twelve o'clock."],["go home","🏠","về nhà","I go home at four o'clock."],["do homework","📝","làm bài tập về nhà","I do my homework after school."],["have dinner","🍽️","ăn tối","We have dinner at seven o'clock."],["watch TV","📺","xem ti vi","I watch TV in the evening."],["have a shower","🚿","tắm vòi sen","I have a shower before bed."],["go to bed","🛏️","đi ngủ","I go to bed at nine o'clock."]],
-g:{name:"Thì hiện tại đơn + giờ",rule:"Dùng <b>thì hiện tại đơn</b> để kể việc làm <b>hằng ngày</b>. Nói giờ dùng <b>at</b>: at seven o'clock. Buổi trong ngày dùng <b>in</b>: in the morning / in the evening. Hỏi giờ: <b>What time do you …?</b>",tbl:[["Kể việc","I <b>get up at</b> seven o'clock."],["Buổi","I watch TV <b>in</b> the evening."],["Hỏi","<b>What time do you</b> go to bed? – At nine o'clock."]],ex:["I get up at seven o'clock.","I watch TV in the evening.","What time do you go to bed? At nine o'clock."],
-items:[["I ___ up at seven o'clock.",["get","gets"],0],["We have lunch ___ twelve o'clock.",["at","on"],0],["What time ___ you go to bed?",["do","does"],0],["I ___ my teeth every morning.",["brush","brushes"],0],["They ___ to school by bus.",["go","goes"],0],["I watch TV ___ the evening.",["in","at"],0]],
-arr:[["I","get","up","at","six","o'clock."],["What","time","do","you","have","dinner?"],["I","go","to","bed","at","nine."]]},
+g:{name:"What time…? · Hỏi giờ & nói giờ",
+times:{rule:"Giờ đúng: <b>six o'clock</b>. Phút <b>1–30</b> dùng <b>past</b> (hơn): twenty <b>past</b> six = 6 giờ 20. Phút <b>31–59</b> dùng <b>to</b> (kém) và đếm số phút <b>còn thiếu</b> đến giờ sau: twenty-five <b>to</b> six = 6 giờ kém 25 = 5:35. Nhớ: <b>half</b> = 30 phút, <b>a quarter</b> = 15 phút.",
+ rows:[[6,0,"6:00 · 6 giờ đúng"],[5,30,"5:30 · 5 giờ rưỡi"],[6,15,"6:15 · 6 giờ 15"],[6,20,"6:20 · 6 giờ 20"],[5,35,"5:35 · 6 giờ kém 25"],[7,45,"7:45 · 8 giờ kém 15"]]},
+ruleTitle:"do / does · Hỏi và trả lời",
+rule:"Hỏi <b>bạn</b>: <b>What time do you …?</b> Hỏi về <b>bạn ấy</b>: <b>What time does he / she …?</b> Trả lời luôn có <b>at</b> + giờ. Với <b>he / she</b>: câu khẳng định thì động từ <b>thêm s / es</b>; câu hỏi (<b>does</b>) và câu phủ định (<b>doesn't</b>) thì động từ <b>giữ nguyên</b>.",
+tbl:[["Hỏi bạn","<b>What time do you</b> get up? – I get up <b>at</b> half past five."],["Hỏi về bạn ấy","<b>What time does she</b> get up? – She get<b>s</b> up <b>at</b> six o'clock."],["Phủ định","He <b>doesn't get</b> up at seven o'clock. (không thêm s)"],["Buổi trong ngày","<b>in</b> the morning / <b>in</b> the afternoon / <b>in</b> the evening"]],
+dlg:[{h:"What time do you …? – I … at (time).",note:"Hỏi <b>bạn</b> thì dùng <b>do you</b>, trả lời bắt đầu bằng <b>I</b>.",lines:[["What time do you get up?","I get up at half past five."],["What time do you brush your teeth and wash your face?","I brush my teeth and wash my face at twenty-five to six."],["What time do you have breakfast?","I have breakfast at six o'clock."],["What time do you go to school?","I go to school at twenty past six."]]},
+ {h:"What time does he / she …? – He / She … at (time).",note:"Hỏi về <b>bạn ấy</b> thì dùng <b>does</b>. Trả lời: động từ <b>thêm s / es</b>. Phủ định: <b>doesn't</b> + động từ giữ nguyên.",lines:[["What time does she get up?","She get<b>s</b> up at six o'clock.","She <b>doesn't get</b> up at a quarter past six."],["What time does he go to school?","He go<b>es</b> to school at half past six.","He <b>doesn't go</b> to school at twenty past six."],["What time does she read a book?","She read<b>s</b> a book at twenty-five to eight.","She <b>doesn't read</b> a book at a quarter to eight."]]}],
+ex:["What time do you get up? I get up at half past five.","What time does she go to school? She goes to school at half past six.","He doesn't watch TV in the morning.","I go to bed at nine o'clock."],
+tq:[[7,0],[8,30],[6,15],[9,45],[5,20],[4,35],[10,0],[2,30],[3,15],[11,40],[12,10],[1,50],[6,25],[7,55]],
+items:[["I ___ up at seven o'clock.",["get","gets"],0],["We have lunch ___ twelve o'clock.",["at","on"],0],["What time ___ you go to bed?",["do","does"],0],["I ___ my teeth every morning.",["brush","brushes"],0],["They ___ to school by bus.",["go","goes"],0],["I watch TV ___ the evening.",["in","at"],0],
+["I ___ dressed for school.",["get","gets"],0],["We ___ breakfast at seven o'clock.",["have","has"],0],["I go to bed ___ nine o'clock.",["at","in"],0],["I have a shower ___ the morning.",["in","at"],0],["What time do you ___ up?",["get","gets"],0],["What time ___ you have lunch?",["do","are"],0],["What ___ do you go home? At four o'clock.",["time","day"],0],["I ___ home at four o'clock.",["go","goes"],0],["They ___ dinner at seven o'clock.",["have","has"],0],["I do my homework ___ school.",["after","at"],0],["We watch TV ___ the evening.",["in","on"],0],["You ___ your teeth every morning.",["brush","brushs"],0],["What time do you go to bed? ___ nine o'clock.",["At","In"],0],["I ___ breakfast with my family.",["have","haves"],0],["I go to school ___ the morning.",["in","at"],0],["We ___ our homework every day.",["do","does"],0],["I get up ___ six o'clock.",["at","on"],0],["Jim and I ___ lunch at school.",["have","has"],0],["I ___ a shower before bed.",["have","has"],0],["What time do you get up? I ___ up at seven.",["get","gets"],0],
+["What time ___ she get up?",["does","do"],0],["What time ___ you go to school?",["do","does"],0],["She ___ up at six o'clock.",["gets","get"],0],["He ___ to school at half past six.",["goes","gos"],0],["She doesn't ___ up at seven o'clock.",["get","gets"],0],["He ___ read a book in the morning.",["doesn't","don't"],0],["What time does he ___ breakfast?",["have","has"],0],["6:30 = half ___ six",["past","to"],0],["5:45 = a quarter ___ six",["to","past"],0],["6:15 = a ___ past six",["quarter","half"],0],["7:20 = twenty ___ seven",["past","to"],0],["5:35 = twenty-five ___ six",["to","past"],0],["I get up ___ half past five.",["at","in"],0],["She ___ her teeth at seven o'clock.",["brushes","brushs"],0],["My mum ___ dinner at seven o'clock.",["has","have"],0]],
+arr:[["I","get","up","at","six","o'clock."],["What","time","do","you","have","dinner?"],["I","go","to","bed","at","nine."],["I","have","breakfast","at","seven."],["We","go","to","school","by","bus."],["What","time","do","you","get","up?"],["I","watch","TV","in","the","evening."],["I","do","my","homework","after","school."],["What","time","does","she","get","up?"],["He","goes","to","school","at","half","past","six."],["She","doesn't","watch","TV","in","the","morning."]]},
 p:{s:"/eɪ/",sp:["ai","ay"],w:["rain","train","paint","day","play","say","way","tail"],ch:["Rain, rain, every day,","The train is on its way.","I paint and then I play,","Rain, rain, go away!"]}},
 {id:7,t:"Places to go!",vi:"Những nơi để đi",c:"#9fd6ff",ic:"🏛️",own:false,
-w:[["museum","🏛️","bảo tàng","We see old things at the museum."],["library","📚","thư viện","She reads books at the library."],["farm","🚜","nông trại","There are cows on the farm."],["shopping centre","🛍️","trung tâm mua sắm","Mum buys clothes at the shopping centre."],["flower shop","💐","cửa hàng hoa","Dad buys flowers at the flower shop."],["hair salon","💇","tiệm làm tóc","Mum goes to the hair salon."],["bank","🏦","ngân hàng","Dad goes to the bank."],["bus stop","🚏","trạm xe buýt","We wait at the bus stop."],["train station","🚉","ga tàu hỏa","The train is at the train station."],["stadium","🏟️","sân vận động","He plays football at the stadium."],["cinema","🎬","rạp chiếu phim","We watch a film at the cinema."],["swimming pool","🏊","bể bơi","I swim at the swimming pool."]],
-g:{name:"Động từ thêm -s / -es / -ies",rule:"Khi chủ ngữ là <b>he, she, it</b> hoặc <b>một người/vật</b> (Tom, my mum…), động từ ở thì hiện tại đơn phải <b>thêm đuôi</b>. Thêm đuôi nào thì xem <b>chữ cái cuối</b> của động từ:",tbl:[["o, s, z, ch, x, sh, ss → thêm <b>es</b>","go → goes, watch → watches, wash → washes, mix → mixes"],["phụ âm + y → bỏ y, thêm <b>ies</b>","study → studies, cry → cries, fly → flies"],["nguyên âm + y → thêm <b>s</b>","play → plays, buy → buys"],["các động từ khác → thêm <b>s</b>","read → reads, swim → swims"],["đặc biệt","have → <b>has</b>"]],ex:["She goes to the library.","He watches a film at the cinema.","My brother studies English."],
-suf:[["go","es"],["watch","es"],["study","ies"],["play","s"],["read","s"],["wash","es"],["cry","ies"],["fix","es"],["listen","s"],["fly","ies"]],
-items:[["She ___ to the library.",["goes","gos"],0],["He ___ his hands.",["washs","washes"],1],["My sister ___ English.",["studies","studys"],0],["Tom ___ football at the stadium.",["plays","plaies"],0],["Grandpa ___ the newspaper.",["reads","reades"],0],["He ___ a train at the train station.",["catches","catchs"],0]],
-arr:[["She","goes","to","the","museum."],["He","watches","a","film","at","the","cinema."],["My","brother","studies","at","the","library."]]},
+w:[["museum","🏛️","bảo tàng","We see old things at the museum."],["library","📚","thư viện","She reads books at the library."],["farm","🚜","nông trại","There are cows on the farm."],["shopping centre","🛍️","trung tâm mua sắm","Mum buys clothes at the shopping centre."],["flower shop","💐","cửa hàng hoa","Dad buys flowers at the flower shop."],["hair salon","💇","tiệm làm tóc","Mum goes to the hair salon."],["bank","🏦","ngân hàng","Dad goes to the bank."],["bus stop","🚏","trạm xe buýt","We wait at the bus stop."],["train station","🚉","ga tàu hỏa","The train is at the train station."],["stadium","🏟️","sân vận động","He plays football at the stadium."],["cinema","🎬","rạp chiếu phim","We watch a film at the cinema."],["swimming pool","🏊","bể bơi","I swim at the swimming pool."],["school","🏫","trường học","I go to school every day."],["police station","🚓","đồn cảnh sát","The police officer works at the police station."],["fire station","🚒","trạm cứu hỏa","The fire engine is at the fire station."],["hospital","🏥","bệnh viện","The doctor works at the hospital."],["airport","✈️","sân bay","We take a plane at the airport."],["court","⚖️","tòa án","The judge works at the court."],["restaurant","🍽️","nhà hàng","We have dinner at the restaurant."],["bakery","🥐","tiệm bánh","Mum buys bread at the bakery."],["coffee shop","☕","quán cà phê (café)","Dad drinks coffee at the coffee shop."],["shop","🏪","cửa hàng","I buy a toy at the shop."],["supermarket","🛒","siêu thị","We buy food at the supermarket."],["market","🧺","chợ","Grandma buys fruit at the market."]],
+g:{name:"Trạng từ tần suất & động từ thêm -s/-es",
+freq:{rule:"Trạng từ tần suất cho biết Miyon làm việc gì <b>thường xuyên đến mức nào</b> (How often?). Nó đứng <b>sau chủ ngữ, trước động từ</b>: I <b>always</b> get up at seven. Riêng với <b>am / is / are</b> thì đứng <b>sau</b>: She is <b>always</b> happy.",
+ rows:[["always","100%","luôn luôn","#7fdc9f"],["usually","90%","thường thường","#ff9b9b"],["often","70%","hay, thường","#ffd76a"],["sometimes","50%","thỉnh thoảng","#ffb47a"],["hardly ever","10%","hiếm khi","#cfa6f5"],["never","0%","không bao giờ","#8fe0ee"]]},
+rule:"Khi chủ ngữ là <b>he, she, it</b> hoặc <b>một người/vật</b> (Tom, my mum…), động từ ở thì hiện tại đơn phải <b>thêm đuôi</b>. Thêm đuôi nào thì xem <b>chữ cái cuối</b> của động từ:",tbl:[["o, s, z, ch, x, sh, ss → thêm <b>es</b>","go → goes, watch → watches, wash → washes, pass → passes, mix → mixes"],["phụ âm + y → bỏ y, thêm <b>ies</b>","study → studies, cry → cries, fly → flies"],["nguyên âm + y → thêm <b>s</b>","play → plays, buy → buys"],["các động từ khác → thêm <b>s</b>","read → reads, listen → listens, swim → swims"],["đặc biệt","have → <b>has</b>, do → <b>does</b>"]],
+pairs:[["I always get up at seven o'clock.","He always get<b>s</b> up at seven o'clock."],["I usually brush my teeth after breakfast.","She usually brush<b>es</b> her teeth after breakfast."],["I often watch TV after school.","He often watch<b>es</b> TV after school."],["I sometimes go to the cinema.","She sometimes go<b>es</b> to the cinema."],["I hardly ever play video games.","He hardly ever play<b>s</b> video games."],["I never fly a kite.","She never fl<b>ies</b> a kite."],["I have lunch at school.","He <b>has</b> lunch at school."],["I do my homework.","She <b>does</b> her homework."]],
+pairNote:"Đổi <b>I → He / She</b> thì động từ thêm đuôi, và <b>my</b> đổi thành <b>his / her</b>.",
+bank:[["⏰ Mỗi ngày · Every day","",[["wake up","⏰"],["get up","🛏️"],["wash my face","💦"],["brush my teeth","🪥"],["get dressed","👕"],["have breakfast","🥣"],["have lunch","🍱"],["have dinner","🍽️"],["go to school","🏫"],["study","📖"],["do homework","✏️"],["play sports","⚽"],["take a shower","🚿"],["take a bath","🛁"],["go to bed","😴"]]],
+ ["🎈 Giờ rảnh · Free time","",[["watch TV","📺"],["listen to music","🎧"],["read a book","📕"],["read a comic","📰"],["play video games","🎮"],["fly a kite","🪁"],["ride a bike","🚲"]]],
+ ["🏊 go + ‑ing","Đi làm một hoạt động",[["go swimming","🏊"],["go fishing","🎣"],["go shopping","🛍️"]]],
+ ["📍 go to the + nơi chốn","Đi đến đâu đó",[["go to the library","📚"],["go to the zoo","🦁"],["go to the museum","🏛️"],["go to the park","🌳"],["go to the cinema","🎬"],["go to the beach","🏖️"]]],
+ ["⚽ play + môn thể thao","<b>không</b> có “the”",[["play soccer","⚽"],["play basketball","🏀"],["play baseball","⚾"],["play badminton","🏸"],["play tennis","🎾"],["play volleyball","🏐"]]],
+ ["🎹 play the + nhạc cụ","<b>có</b> “the”",[["play the piano","🎹"],["play the violin","🎻"],["play the guitar","🎸"],["play the drums","🥁"],["play the flute","🪈"],["play the trumpet","🎺"]]]],
+ex:["She always gets up at seven o'clock.","He often watches TV after school.","I sometimes go to the cinema.","She never flies a kite.","My brother studies English."],
+fq:[["Tom ___ plays tennis.",0],["She ___ gets up at six o'clock.",1],["I ___ go to the park on Sunday.",2],["We ___ go to the beach.",3],["He ___ plays video games.",4],["My dog ___ reads a book!",5],["I ___ brush my teeth before bed.",0],["Mum ___ goes to the coffee shop.",3],["Grandpa ___ goes fishing.",2],["My cat ___ rides a bike!",5]],
+suf:[["go","es"],["watch","es"],["study","ies"],["play","s"],["read","s"],["wash","es"],["cry","ies"],["fix","es"],["listen","s"],["fly","ies"],["mix","es"],["pass","es"],["brush","es"],["ride","s"],["swim","s"],["catch","es"],["do","es"]],
+items:[["She ___ to the library.",["goes","gos"],0],["He ___ his hands.",["washs","washes"],1],["My sister ___ English.",["studies","studys"],0],["Tom ___ football at the stadium.",["plays","plaies"],0],["Grandpa ___ the newspaper.",["reads","reades"],0],["He ___ a train at the train station.",["catches","catchs"],0],["He never ___ a kite.",["flys","flies"],1],["She ___ her homework after school.",["does","dos"],0],["He ___ breakfast at seven o'clock.",["haves","has"],1],["I always ___ up at six o'clock.",["wake","wakes"],0],["They often ___ to the cinema.",["go","goes"],0],["I like to ___ on Saturday.",["play tennis","play the tennis"],0],["She can ___.",["play the guitar","play guitar"],0],["We ___ on Sunday.",["go to swimming","go swimming"],1],["Let's ___!",["go to the zoo","go zoo"],0]],
+arr:[["She","goes","to","the","museum."],["He","watches","a","film","at","the","cinema."],["My","brother","studies","at","the","library."],["She","always","wakes","up","at","six."],["I","sometimes","go","to","the","beach."],["He","never","plays","video","games."],["We","often","go","swimming."]]},
 p:{s:"/aʊ/",sp:["ou","ow"],w:["clown","flower","town","cow","brown","house","mouse","round","cloud","loud"],ch:["A brown cow in the town,","A little mouse in my house,","A big round cloud","Shouts \"Wow!\" out loud."]}},
 {id:8,t:"I'd like a melon!",vi:"Con muốn một quả dưa",c:"#9ee8c0",ic:"🍈",own:true,
 w:[["melon","🍈","dưa lưới","I'd like a melon, please."],["pineapple","🍍","quả dứa","The pineapple is yellow inside."],["mango","🥭","quả xoài","Would you like a mango?"],["lemon","🍋","chanh vàng","Lemons are yellow."],["carrot","🥕","cà rốt","Rabbits like carrots."],["onion","🧅","củ hành","I'd like an onion, please."],["potato","🥔","khoai tây","I'd like a potato."],["cheese","🧀","phô mai","I'd like some cheese, please."],["bread","🍞","bánh mì","We have bread for breakfast."],["pasta","🍝","mì Ý","Would you like some pasta?"],["soup","🍲","món súp","The soup is hot."],["salad","🥗","sa lát","I'd like a salad, please."]],
 g:{name:"I'd like… / Would you like…?",rule:"<b>I'd like</b> (= I would like) dùng để <b>xin hoặc gọi món lịch sự</b>. Mời ai đó: <b>Would you like …?</b> Trả lời: <b>Yes, please.</b> / <b>No, thank you.</b> Nhớ: <b>a</b> trước phụ âm (a melon), <b>an</b> trước nguyên âm a, e, i, o, u (an onion), <b>some</b> với đồ không đếm được (some cheese).",tbl:[["Xin món","<b>I'd like</b> a melon, please."],["Mời","<b>Would you like</b> some soup?"],["Trả lời","<b>Yes, please.</b> / <b>No, thank you.</b>"]],ex:["I'd like a melon, please.","Would you like some soup?","Yes, please.","No, thank you."],
-items:[["I'd like ___ melon, please.",["a","an"],0],["I'd like ___ onion.",["a","an"],1],["___ you like some soup?",["Would","Do"],0],["Would you like a mango? Yes, ___.",["please","thank you"],0],["Would you like some cheese? No, ___.",["please","thank you"],1],["I'd like ___ pasta.",["some","a"],0]],
-arr:[["I'd","like","a","pineapple,","please."],["Would","you","like","some","bread?"],["No,","thank","you."]]},
+items:[["I'd like ___ melon, please.",["a","an"],0],["I'd like ___ onion.",["a","an"],1],["___ you like some soup?",["Would","Do"],0],["Would you like a mango? Yes, ___.",["please","thank you"],0],["Would you like some cheese? No, ___.",["please","thank you"],1],["I'd like ___ pasta.",["some","a"],0],
+["I'd like ___ apple.",["a","an"],1],["I'd like ___ lemon.",["a","an"],0],["I'd like ___ egg, please.",["a","an"],1],["Would you like ___ bread?",["some","a"],0],["I'd like ___ soup, please.",["some","an"],0],["Would you like ___ orange?",["a","an"],1],["I'd like ___ carrot.",["a","an"],0],["I'd ___ a mango, please.",["like","likes"],0],["Would you ___ some salad?",["like","likes"],0],["Would you like a potato? ___, thank you.",["No","Yes"],0],["Would you like some pasta? Yes, ___.",["please","thank"],0],["I'd like ___ cheese.",["some","a"],0],["I'd like ___ ice cream.",["a","an"],1],["___ like a pineapple, please.",["I'd","I'm"],0],["Would you like ___ melon?",["a","an"],0],["I'd like ___ onion and some bread.",["a","an"],1],["I'd like = I ___ like.",["would","will"],0],["___ you like a carrot?",["Would","Are"],0],["I'd like two ___, please.",["mangoes","mango"],0],["I'd like ___ potato, please.",["a","an"],0]],
+arr:[["I'd","like","a","pineapple,","please."],["Would","you","like","some","bread?"],["No,","thank","you."],["I'd","like","an","onion,","please."],["Would","you","like","some","soup?"],["Yes,","please."],["I'd","like","some","cheese."],["Would","you","like","a","mango?"]]},
 p:{s:"/uː/",sp:["oo"],w:["food","school","spoon","cool","zoo","noon","pool","moon"],ch:["Food, food, food at school,","Soup with a spoon, cool!","We go to the zoo at noon,","And swim in the pool soon."]}}
 ];
 const W=[];U.forEach(u=>u.w.forEach(a=>W.push({u:u.id,w:a[0],e:a[1],vi:a[2],ex:a[3],k:u.id+":"+a[0]})));
@@ -180,8 +250,9 @@ const $=s=>document.querySelector(s);
 const V=$("#view");
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-let S={stars:0,wd:{},seen:{},quiz:{},time:{}};
+let S={stars:0,wd:{},seen:{},quiz:{},time:{},ws:{},results:[]};
 try{const r=localStorage.getItem("behocmovers");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+S.ws=S.ws||{};S.results=S.results||[];
 let db=null,dbDoc=null,saveT=null;
 function save(){$("#starN").textContent=S.stars;try{localStorage.setItem("behocmovers",JSON.stringify(S))}catch(e){}
   clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)dbDoc.set(JSON.parse(JSON.stringify(S))).catch(()=>{})},2500)}
@@ -189,7 +260,12 @@ function merge(o){if(!o)return;S.stars=Math.max(S.stars,+o.stars||0);
   for(const k in o.wd||{})if(!S.wd[k]||((o.wd[k].r||0)+(o.wd[k].x||0))>((S.wd[k].r||0)+(S.wd[k].x||0)))S.wd[k]=o.wd[k];
   for(const k in o.seen||{})S.seen[k]=1;for(const k in o.quiz||{})S.quiz[k]=Math.max(S.quiz[k]||0,+o.quiz[k]||0);
   for(const k in o.time||{})S.time[k]=Math.max(S.time[k]||0,+o.time[k]||0);
-  if(Array.isArray(o.diary)){S.diary=S.diary||[];const ids=new Set(S.diary.map(x=>x.id));o.diary.forEach(x=>{if(x&&x.id&&!ids.has(x.id))S.diary.push(x)});S.diary.sort((a,b)=>a.id<b.id?-1:1)}}
+  if(Array.isArray(o.diary)){S.diary=S.diary||[];const ids=new Set(S.diary.map(x=>x.id));o.diary.forEach(x=>{if(x&&x.id&&!ids.has(x.id))S.diary.push(x)});S.diary.sort((a,b)=>a.id<b.id?-1:1)}
+  if(Array.isArray(o.results)){const ids=new Set(S.results.map(x=>x.id));o.results.forEach(x=>{if(x&&x.id&&!ids.has(x.id))S.results.push(x)});S.results.sort((a,b)=>a.id<b.id?-1:1)}
+  const done=new Set(S.results.map(x=>x.sid));
+  for(const k in o.ws||{}){const a=o.ws[k];if(a&&!done.has(a.sid)&&(!S.ws[k]||(a.t||0)>(S.ws[k].t||0)))S.ws[k]=a}
+  for(const k in S.ws)if(done.has(S.ws[k].sid))delete S.ws[k]}
+const normA=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?]+$/,"").replace(/\s+/g," ").trim();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mark=(k,ok)=>{const s=S.wd[k]||(S.wd[k]={b:0,r:0,x:0});if(ok){s.r++;s.b=Math.min(4,s.b+1)}else{s.x++;s.b=0}};
 const hardList=()=>W.filter(x=>S.wd[x.k]&&S.wd[x.k].x>0&&S.wd[x.k].b<3).sort((a,b)=>S.wd[a.k].b-S.wd[b.k].b||S.wd[b.k].x-S.wd[a.k].x);
@@ -263,6 +339,32 @@ const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim(
 /* time tracking */
 let lastAct=Date.now();["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()}));
 setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-lastAct<90000){const d=today();S.time[d]=(S.time[d]||0)+15;save()}},15000);
+/* ---------- gia đình thỏ (ba, mẹ, Miyon) vẽ bằng SVG ---------- */
+const BO="#9a6a55",PK="#ffc2cf",BL="#ffaab6";
+const BUNDEFS=`<defs><pattern id="plaid" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#eef6ea"/><rect width="12" height="4" fill="#cfe6c6" opacity=".8"/><rect width="4" height="12" fill="#cfe6c6" opacity=".8"/></pattern>
+<pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff5ee"/><circle cx="3" cy="3" r="1.6" fill="#f4a08a"/><circle cx="8" cy="8" r="1.6" fill="#f4a08a"/></pattern>
+<pattern id="hearts" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#ffd3e3"/><path transform="translate(3.5 2) scale(.32)" d="M0 4 C-6 -4 -14 2 -8 9 L0 16 L8 9 C14 2 6 -4 0 4Z" fill="#ff8fb3"/><path transform="translate(10.5 9) scale(.32)" d="M0 4 C-6 -4 -14 2 -8 9 L0 16 L8 9 C14 2 6 -4 0 4Z" fill="#fff"/></pattern>
+<pattern id="bowdots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f79b7f"/><circle cx="4" cy="4" r="1.3" fill="#fff"/></pattern></defs>`;
+const heartP=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s/10})" d="M0 4 C-6 -4 -14 2 -8 9 L0 16 L8 9 C14 2 6 -4 0 4Z" fill="#f79b9b"/>`;
+function bunny(x,y,s,kind){const st=`stroke="${BO}" stroke-width="2.6"`;
+  const ear=(cx,rot)=>`<g transform="rotate(${rot} ${cx} -118)"><ellipse cx="${cx}" cy="-140" rx="13" ry="34" fill="#fff" ${st}/><ellipse cx="${cx}" cy="-137" rx="6.5" ry="25" fill="${PK}"/></g>`;
+  const body=kind==="dad"?`<rect x="-30" y="-62" width="60" height="58" rx="20" fill="url(#plaid)" ${st}/><path d="M-12 -62 L0 -50 L12 -62" fill="#fff" ${st}/><rect x="-30" y="-20" width="60" height="6" fill="#d8c3a8" opacity=".7"/>`
+    :kind==="mom"?`<path d="M-22 -62 Q0 -68 22 -62 L36 -6 Q0 2 -36 -6 Z" fill="url(#dots)" ${st}/><path d="M-12 -62 Q-6 -54 0 -60 Q6 -54 12 -62" fill="#fff" ${st}/>`
+    :`<path d="M-20 -60 Q0 -66 20 -60 L34 -8 Q0 0 -34 -8 Z" fill="url(#hearts)" ${st}/><path d="M-11 -60 Q-5 -52 0 -58 Q5 -52 11 -60" fill="#fff" ${st}/><path d="M-33 -12 Q-17 -6 0 -6 Q17 -6 33 -12" fill="none" stroke="#ff8fb3" stroke-width="3"/><path transform="translate(0 -40) scale(1.05)" d="M0 4 C-6 -4 -14 2 -8 9 L0 16 L8 9 C14 2 6 -4 0 4Z" fill="#ff5f95" stroke="#fff" stroke-width="1.5"/>`;
+  const bow=kind==="mom"?`<g transform="translate(24 -122) rotate(18)"><path d="M0 0 L-20 -12 Q-24 0 -20 12 Z" fill="url(#bowdots)" ${st}/><path d="M0 0 L20 -12 Q24 0 20 12 Z" fill="url(#bowdots)" ${st}/><circle r="5.5" fill="#f79b7f" ${st}/></g>`:"";
+  const ax=kind==="kid"?28:kind==="mom"?27:31,ay=kind==="kid"?-36:-40;
+  const arm=sg=>`<g transform="rotate(${sg*16} ${sg*ax} ${ay-12})"><ellipse cx="${sg*ax}" cy="${ay}" rx="9" ry="16" fill="#fff" ${st}/><path d="M${sg*ax-4} ${ay+12} q4 3 8 0" fill="none" stroke="${BO}" stroke-width="1.6" stroke-linecap="round"/></g>`;
+  return`<g transform="translate(${x} ${y}) scale(${s})">${ear(-17,-10)}${ear(17,10)}
+  <ellipse cx="-16" cy="-3" rx="13" ry="8" fill="#fff" ${st}/><ellipse cx="16" cy="-3" rx="13" ry="8" fill="#fff" ${st}/>${body}${arm(-1)}${arm(1)}
+  <ellipse cx="0" cy="-92" rx="44" ry="37" fill="#fff" ${st}/>${bow}
+  <path d="M-25 -95 q7 -8 14 0" fill="none" stroke="#5a3a30" stroke-width="3" stroke-linecap="round"/><path d="M11 -95 q7 -8 14 0" fill="none" stroke="#5a3a30" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="-27" cy="-82" rx="8" ry="5" fill="${BL}" opacity=".75"/><ellipse cx="27" cy="-82" rx="8" ry="5" fill="${BL}" opacity=".75"/>
+  <path d="M-6 -84 q3 4 6 0 q3 4 6 0" fill="none" stroke="#5a3a30" stroke-width="2.4" stroke-linecap="round"/></g>`}
+function loveHearts(el){const r=el.getBoundingClientRect(),em=["💖","💕","💗","❤️","💓","💞"];let reduce=false;try{reduce=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  for(let n=0;n<(reduce?3:14);n++){const s=document.createElement("span");s.className="cf";s.textContent=em[n%em.length];
+    s.style.left=(r.left+r.width*(.2+Math.random()*.6))+"px";s.style.top=(r.top+r.height*.5)+"px";
+    s.style.setProperty("--x",(Math.random()*160-80)+"px");s.style.setProperty("--y",(-90-Math.random()*150)+"px");s.style.setProperty("--r",(Math.random()*60-30)+"deg");
+    s.style.animationDuration=(1.2+Math.random()*.8)+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),2200)}}
 /* ---------- views ---------- */
 function home(){
   const hl=hardList().length;
@@ -271,17 +373,22 @@ function home(){
   V.innerHTML=`<div class="hero"><div class="diary"><label for="dtx"><span class="dq-ic">💌</span> <b class="dq">Hôm nay Miyon có gì vui, con kể với ba mẹ nhé?</b></label>
   <textarea id="dtx" rows="3" maxlength="1000" placeholder="Con viết ở đây nhé… (viết tiếng Việt hay tiếng Anh đều được)"></textarea>
   <div class="drow"><span class="sub" id="dmsg"></span><button class="btn pk" id="dsend">Gửi ba mẹ 💖</button></div></div>
-  <svg viewBox="0 0 400 220" aria-hidden="true">${arcs}${cloud(22,190,1)}${cloud(318,192,1)}${cloud(250,48,.6)}
-  <text x="200" y="208" font-size="86" text-anchor="middle">🐰</text>
-  <text x="66" y="70" font-size="26">💖</text><text x="320" y="110" font-size="24">⭐</text><text x="120" y="30" font-size="22">🌸</text><text x="290" y="160" font-size="20">✨</text><text x="40" y="140" font-size="22">🎀</text>
-  <g transform="translate(262 62)"><rect x="0" y="0" width="118" height="40" rx="20" fill="#fff" stroke="#ffb3d4" stroke-width="3"/><path d="M18 38 L8 54 L32 39" fill="#fff" stroke="#ffb3d4" stroke-width="3" stroke-linejoin="round"/><text x="59" y="27" font-size="17" font-weight="800" fill="#4a2547" text-anchor="middle" font-family="Nunito,sans-serif">Hello! 👋</text></g></svg></div>
-  <div class="route"><div class="road"></div><div class="stops">${U.map(u=>{const n=unitW(u.id).filter(x=>S.seen[x.k]).length,q=S.quiz[u.id]||0;
+  <svg viewBox="0 0 400 220" role="img" aria-label="Gia đình thỏ: ba, mẹ và Miyon">${BUNDEFS}${arcs}${cloud(22,190,1)}${cloud(150,40,.55)}
+  <text x="40" y="78" font-size="24">💖</text><text x="92" y="30" font-size="20">🌸</text><text x="34" y="146" font-size="20">🎀</text><text x="352" y="150" font-size="18">✨</text>
+  ${heartP(122,128,7)}${heartP(286,116,6)}${heartP(270,178,5)}
+  ${bunny(150,215,.7,"dad")}${bunny(252,215,.68,"mom")}${bunny(201,219,.5,"kid")}
+  <g id="love" class="love" role="button" tabindex="0" aria-label="Mommy and Daddy love you more than anything"><rect x="232" y="2" width="164" height="76" rx="22" fill="#fff" stroke="#ff9bc8" stroke-width="3"/><path d="M272 76 L262 96 L292 77" fill="#fff" stroke="#ff9bc8" stroke-width="3" stroke-linejoin="round"/><rect x="268" y="72" width="28" height="7" fill="#fff"/>
+  <g font-size="16.5" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif"><text x="314" y="24" fill="#4a2547">Mommy and Daddy</text><text x="314" y="45" fill="#4a2547">love you more</text><text x="314" y="66" fill="#e8466b">than anything 💕</text></g></g>
+  ${cloud(318,192,1)}</svg></div>
+  <div class="route"><div class="road"></div><div class="stops">${U.map(u=>{const uw=unitW(u.id),T=uw.length,n=uw.filter(x=>S.seen[x.k]).length,q=S.quiz[u.id]||0;
    return `<button class="stop" style="--c:${u.c}" data-u="${u.id}"><span class="ic">${u.ic}</span><small>Unit ${u.id}</small><b>${u.t}</b><small>${u.vi}</small>
-   <div class="bar" style="--c:${u.c}"><i style="width:${n/12*100}%"></i></div><small>Đã học ${n}/12 từ · ${"⭐".repeat(q)||"chưa kiểm tra"}</small></button>`}).join("")}</div></div>
+   <div class="bar" style="--c:${u.c}"><i style="width:${n/T*100}%"></i></div><small>Đã học ${n}/${T} từ · ${"⭐".repeat(q)||"chưa kiểm tra"}</small></button>`}).join("")}</div></div>
   <div class="row2"><button class="tile" id="goHard"><span class="em">🧺</span><span><b>Hộp từ khó</b><small>${hl?hl+" từ Miyon hay sai, ôn lại nhé":"Chưa có từ khó nào. Giỏi quá!"}</small></span></button>
   <button class="tile" id="goPar"><span class="em">👨‍👩‍👧</span><span><b>Góc phụ huynh</b><small>Thời gian học, tiến độ, từ hay sai</small></span></button></div>
   <p class="note">Unit 5, 6, 8: từ vựng do ứng dụng tự soạn theo chủ đề bài, có thể khác vài từ so với sách. Unit 7 theo tài liệu Miyon đang học.</p>`;
   V.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>unit(+b.dataset.u));
+  {const lv=$("#love"),go=()=>{loveHearts(lv);beep(1);say("Mommy and Daddy love you more than anything.");lv.classList.remove("pulse");void lv.getBBox();lv.classList.add("pulse")};
+    lv.onclick=go;lv.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}}
   {const tx=$("#dtx");try{tx.value=sessionStorage.getItem("miyonDraft")||""}catch(e){}
     tx.oninput=()=>{try{sessionStorage.setItem("miyonDraft",tx.value)}catch(e){}};
     $("#dsend").onclick=()=>{const t=tx.value.trim(),m=$("#dmsg");if(!t){m.textContent="Con viết vài chữ rồi bấm gửi nhé ✏️";return}
@@ -306,7 +413,8 @@ function lockPar(){if(Date.now()<parUntil)return parent();let v="",busy=0;
   V.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>press(b.dataset.k));
   document.onkeydown=e=>{if(!$("#dots")){document.onkeydown=null;return}if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("⌫")}}
 function unit(id){const u=U.find(x=>x.id===id);
-  const acts=[["learn","🃏","Học từ mới","Learn new words"],["mem","🎴","Lật thẻ tìm cặp","Memory game"],["spell","🔤","Xếp chữ cái","Spell the word"],["fill","✏️","Điền chữ còn thiếu","Missing letters"],["speak","🎤","Nói từ","Say the word"],["gram","🧩","Ngữ pháp: "+u.g.name,"Grammar"],["phon","🎵","Phát âm "+u.p.s,"Phonics"],["quiz","🏆","Kiểm tra cuối Unit","Unit test"]];
+  const st=k=>{const w=(S.ws||{})[k+":"+id];if(w)return"📌 Đang làm "+w.ans.filter(x=>x!=null).length+"/"+w.qs.length;const r=(S.results||[]).filter(x=>x.k===k&&x.u===id).pop();return r?"Lần trước: "+r.ok+"/"+r.n+" câu đúng":""};
+  const acts=[["learn","🃏","Học từ mới","Learn new words"],["mem","🎴","Lật thẻ tìm cặp","Memory game"],["spell","🔤","Xếp chữ cái","Spell the word"],["write","⌨️","Viết từ vựng","Write the word"],["fill","✏️","Điền chữ còn thiếu","Missing letters"],["gram","🧩","Ngữ pháp: "+u.g.name,st("g")||"Grammar"],["phon","🎵","Phát âm "+u.p.s,"Phonics"],["quiz","🏆","Kiểm tra cuối Unit",st("t")||"Unit test · 30 câu"]];
   V.innerHTML=`<div class="head"><button class="back" id="bk">← Các Unit</button><h2>Unit ${u.id}: ${u.t}</h2></div><p class="sub">${u.vi}${u.own?" · từ vựng tự soạn theo chủ đề":""}</p>
   <div class="tiles">${acts.map(a=>`<button class="tile big" style="--c:${u.c}" data-a="${a[0]}"><span class="em">${a[1]}</span><span><b>${a[2]}</b><small>${a[3]}</small></span></button>`).join("")}</div>`;
   $("#bk").onclick=home;
@@ -314,12 +422,12 @@ function unit(id){const u=U.find(x=>x.id===id);
   V.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;
     if(a==="learn")learn(u);
     if(a==="mem")memMenu(u);
-    if(a==="spell")run("Xếp chữ cái · Spell",sh(ws).slice(0,8).map(w=>({t:"letter",w,m:"spell"})),back);
+    if(a==="spell")run("Xếp chữ cái · Spell",sh(ws).map(w=>({t:"letter",w,m:"spell"})),back);
+    if(a==="write")run("Viết từ vựng · Write",sh(ws).map(w=>({t:"write",w})),back);
     if(a==="fill")run("Điền chữ còn thiếu · Missing letters",sh(ws).slice(0,8).map(w=>({t:"letter",w,m:"fill"})),back);
-    if(a==="speak")run("Nói từ · Say the word",sh(ws).slice(0,8).map(w=>({t:"speak",w})),back);
     if(a==="gram")gram(u);
     if(a==="phon")phon(u);
-    if(a==="quiz")run("Kiểm tra Unit "+id,quizQs(u),back,id)});scrollTo(0,0)}
+    if(a==="quiz")sheet("t",u)});scrollTo(0,0)}
 function learn(u){const ws=unitW(u.id);let i=0;
   function draw(){const w=ws[i];S.seen[w.k]=1;save();
     V.innerHTML=`<div class="head"><button class="back" id="bk">← Unit ${u.id}</button><h2>Học từ mới</h2><span class="pill">${i+1}/${ws.length}</span></div>
@@ -329,15 +437,31 @@ function learn(u){const ws=unitW(u.id);let i=0;
     $("#bk").onclick=()=>unit(u.id);$("#s1").onclick=()=>say(w.w);$("#s2").onclick=()=>say(w.ex);
     $("#pv").onclick=()=>{if(i){i--;draw()}};$("#nx").onclick=()=>{if(i<ws.length-1){i++;draw();say(ws[i].w)}else unit(u.id)}}
   draw();say(ws[0].w)}
-function gram(u){const g=u.g;
+function gram(u){const g=u.g,F=g.freq,T=g.times,multi=!!(F||T||g.dlg),n=[0];const num=t=>multi?`${++n[0]}. ${t}`:t,plain=s=>s.replace(/<[^>]+>/g,"");
+  const blank='<u>&nbsp;&nbsp;?&nbsp;&nbsp;</u>';
   V.innerHTML=`<div class="head"><button class="back" id="bk">← Unit ${u.id}</button><h2>Ngữ pháp: ${g.name}</h2></div>
-  <div class="card" style="margin-top:16px"><p style="margin-top:0">${g.rule}</p><div class="tbl"><table class="rule">${g.tbl.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table></div>
-  <h3 style="font-size:22px;margin-top:12px">Nghe câu mẫu · Listen</h3><div class="chips" style="margin-top:8px">${g.ex.map((e,i)=>`<button class="chip" data-e="${i}">🔊 ${e}</button>`).join("")}</div></div>
+  ${F?`<div class="card gsec"><h3>${num("Trạng từ tần suất · How often?")}</h3><p>${F.rule}</p>
+    <div class="lad">${F.rows.map((r,i)=>`<button data-f="${i}"><span class="lbar" style="--w:${45+parseInt(r[1])*.55}%;background:${r[3]}"><b>${r[0]}</b><i>${r[2]}</i><span>${r[1]}</span></span></button>`).join("")}</div>
+    <p class="tip">Bấm vào từng dòng để nghe · Tap to listen</p></div>`:""}
+  ${T?`<div class="card gsec"><h3>${num("Cách nói giờ · Telling the time")}</h3><p>${T.rule}</p>
+    <div class="clocks">${T.rows.map((r,i)=>`<button class="ck" data-t="${i}">${clockSVG(r[0],r[1],96)}<b>${timePhrase(r[0],r[1])}</b><small>${r[2]}</small></button>`).join("")}</div>
+    <p class="tip">Bấm vào đồng hồ để nghe · Tap to listen</p></div>`:""}
+  <div class="card gsec"><h3>${num(multi?(g.ruleTitle||"Động từ thêm -s / -es / -ies"):"Quy tắc · Rule")}</h3><p>${g.rule}</p><div class="tbl"><table class="rule">${g.tbl.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table></div></div>
+  ${(g.dlg||[]).map((d,di)=>`<div class="card gsec"><h3>${num(d.h)}</h3><p>${d.note}</p><div class="pairs">${d.lines.map((l,li)=>`<div class="pair dl">${l.map((s,k)=>`<button data-d="${di}:${li}:${k}" class="${k===0?"qq":k===1?"he":"neg"}">🔊 ${k===0?"❓ ":k===1?"✅ ":"🚫 "}${s}</button>`).join("")}</div>`).join("")}</div></div>`).join("")}
+  ${g.pairs?`<div class="card gsec"><h3>${num("Ghép lại: I và He / She")}</h3><p>${g.pairNote||""}</p>
+    <div class="pairs">${g.pairs.map((p,i)=>`<div class="pair"><button data-p="${i}:0">🔊 ${p[0]}</button><button data-p="${i}:1" class="he">🔊 ${p[1]}</button></div>`).join("")}</div></div>`:""}
+  ${g.bank?`<div class="card gsec"><h3>${num("Hoạt động hay dùng · Activities")}</h3><p>Dùng các cụm từ này để nói Miyon làm gì và làm thường xuyên thế nào. Bấm để nghe.</p>
+    ${g.bank.map((b,j)=>`<div class="bgrp"><h4>${b[0]}${b[1]?` <small>${b[1]}</small>`:""}</h4><div class="chips">${b[2].map((x,i)=>`<button class="chip" data-b="${j}:${i}">${x[1]} ${x[0]}</button>`).join("")}</div></div>`).join("")}</div>`:""}
+  <div class="card gsec"><h3>${num("Nghe câu mẫu · Listen")}</h3><div class="chips" style="margin-top:8px">${g.ex.map((e,i)=>`<button class="chip" data-e="${i}">🔊 ${e}</button>`).join("")}</div></div>
   <div class="ctr"><button class="btn pk" id="go">Làm bài tập →</button></div>`;
   $("#bk").onclick=()=>unit(u.id);V.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>say(g.ex[+b.dataset.e]));
-  $("#go").onclick=()=>{let qs=g.items.map(it=>({t:"mcq",q:it[0].replace("___","<u>&nbsp;&nbsp;?&nbsp;&nbsp;</u>"),sub:"Chọn từ đúng · Choose",o:it[1],a:it[2],sayAfter:it[0].replace("___",it[1][it[2]])}));
-    if(g.suf)qs=qs.concat(sh(g.suf).slice(0,5).map(s=>({t:"mcq",q:"he / she + <b>"+s[0]+"</b> → ?",sub:"Thêm đuôi nào? · Which ending?",o:["-s","-es","-ies"],a:["s","es","ies"].indexOf(s[1]),sayAfter:"he "+(s[1]==="ies"?s[0].slice(0,-1)+"ies":s[0]+s[1])})));
-    qs=sh(qs).concat(g.arr.map(a=>({t:"arr",a})));run("Ngữ pháp · Grammar",qs,()=>gram(u))}}
+  V.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>say(F.rows[+b.dataset.f][0]));
+  V.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const r=T.rows[+b.dataset.t];say("It's "+timePhrase(r[0],r[1])+".")});
+  V.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const [di,li,k]=b.dataset.d.split(":");say(plain(g.dlg[di].lines[li][k]))});
+  V.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.p.split(":");say(plain(g.pairs[i][k]))});
+  V.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const [j,i]=b.dataset.b.split(":");say(g.bank[j][2][i][0])});
+  {const D=S.ws["g:"+u.id];if(D)$("#go").textContent="📌 Làm tiếp bài tập ("+D.qs.filter((q,j)=>ansDone(q,D.ans[j])).length+"/"+D.qs.length+") →";else $("#go").textContent="Làm bài tập (30 câu) →"}
+  $("#go").onclick=()=>sheet("g",u)}
 function phon(u){const p=u.p,re=new RegExp("("+p.sp.join("|")+")","gi"),hl=s=>s.replace(re,'<span class="hl">$1</span>');
   V.innerHTML=`<div class="head"><button class="back" id="bk">← Unit ${u.id}</button><h2>Phát âm ${p.s}</h2></div>
   <div class="game"><div class="card"><p class="q">Âm ${p.s} viết là ${p.sp.map(x=>"<span class='hl'>"+x+"</span>").join(" hoặc ")}<small>Bấm vào từ để nghe · Tap to listen</small></p>
@@ -358,6 +482,117 @@ function review(){const hl=hardList();
   if(!hl.length){V.innerHTML=`<div class="head"><button class="back" id="bk">← Trang chủ</button><h2>Hộp từ khó</h2></div><div class="card" style="margin-top:16px;text-align:center"><div class="pic">🧺</div><p class="q">Hộp trống! Miyon chưa sai từ nào.<small>Từ nào Miyon làm sai sẽ tự vào đây để ôn lại.</small></p></div>`;$("#bk").onclick=home;return}
   const pick=hl.slice(0,8),qs=pick.map((w,i)=>i%3===0?{t:"letter",w,m:"spell"}:i%3===1?{t:"letter",w,m:"fill"}:(()=>{const o=sh([w].concat(sh(W.filter(x=>x!==w)).slice(0,3)));return{t:"mcq",q:'<span style="font-size:80px">'+w.e+"</span>",sub:"Đây là gì? · What is it?",o:o.map(x=>x.w),a:o.indexOf(w),sayAfter:w.w,k:w.k}})());
   run("Hộp từ khó · Review",qs,home)}
+/* ---------- bài làm có lưu (ngữ pháp 30 câu, kiểm tra 30 câu): làm dở lưu lại, sửa câu đã làm, làm hết mới nộp ---------- */
+const BLANK='<u>&nbsp;&nbsp;?&nbsp;&nbsp;</u>',plainT=s=>String(s).replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
+const mcqItem=it=>{const o=sh(it[1].map((x,j)=>({x,j})));return{t:"mcq",q:it[0].replace("___",BLANK),sub:"Chọn từ đúng · Choose",o:o.map(z=>z.x),a:o.findIndex(z=>z.j===it[2]),sayAfter:it[0].replace("___",it[1][it[2]])}};
+const sufItem=s=>({t:"mcq",q:"he / she + <b>"+s[0]+"</b> → ?",sub:"Thêm đuôi nào? · Which ending?",o:["-s","-es","-ies"],a:["s","es","ies"].indexOf(s[1])});
+const fqItem=(f,F)=>{const r=F.rows[f[1]],o=sh([r[0]].concat(sh(F.rows.filter(x=>x!==r)).slice(0,2).map(x=>x[0])));
+  return{t:"mcq",q:f[0].replace("___",BLANK)+` <span class="pct" style="background:${r[3]}">${r[1]}</span>`,sub:"Chọn trạng từ đúng · How often?",o,a:o.indexOf(r[0])}};
+const arrItem=a=>({t:"arr",a,tk:sh(a.map((_,id)=>id))});
+/* đồng hồ + cách nói giờ (Unit 6) */
+const HN=["twelve","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"],MN={5:"five",10:"ten",20:"twenty",25:"twenty-five"};
+const hr=h=>((h-1)%12+12)%12+1;
+function timePhrase(h,m){h=hr(h);if(!m)return HN[h]+" o'clock";if(m===30)return"half past "+HN[h];if(m===15)return"a quarter past "+HN[h];if(m===45)return"a quarter to "+HN[hr(h+1)];
+  return m<30?(MN[m]||m)+" past "+HN[h]:(MN[60-m]||60-m)+" to "+HN[hr(h+1)]}
+const digi=(h,m)=>hr(h)+":"+String(m).padStart(2,"0");
+function clockSVG(h,m,sz){const ha=(h%12+m/60)*30,ma=m*6,hand=(a,l,w,c)=>`<line x1="50" y1="50" x2="${50+l*Math.sin(a*Math.PI/180)}" y2="${50-l*Math.cos(a*Math.PI/180)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  let t="";for(let i=0;i<12;i++){const a=i*30*Math.PI/180;t+=`<line x1="${50+38*Math.sin(a)}" y1="${50-38*Math.cos(a)}" x2="${50+42*Math.sin(a)}" y2="${50-42*Math.cos(a)}" stroke="#c98bb5" stroke-width="${i%3?1.5:3}"/>`}
+  const num=[12,3,6,9].map((n,i)=>{const a=i*90*Math.PI/180;return`<text x="${50+30*Math.sin(a)}" y="${50-30*Math.cos(a)+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#4a2547" font-family="Nunito,sans-serif">${n}</text>`}).join("");
+  return`<svg class="clk" viewBox="0 0 100 100" width="${sz||120}" height="${sz||120}" role="img" aria-label="${digi(h,m)}"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#ff9bc8" stroke-width="5"/>${t}${num}${hand(ha,20,5,"#4a2547")}${hand(ma,32,3.5,"#ff5fa2")}<circle cx="50" cy="50" r="3.5" fill="#4a2547"/></svg>`}
+function timeItem([h,m]){const c=timePhrase(h,m),pool=new Set();
+  if(m&&m!==30)pool.add(timePhrase(h,60-m));pool.add(timePhrase(h+1,m));pool.add(timePhrase(h-1,m));if(m)pool.add(timePhrase(h,0));pool.add(timePhrase(h,m===30?15:30));pool.delete(c);
+  const o=sh([c].concat(sh([...pool]).slice(0,2)));return{t:"mcq",q:clockSVG(h,m,140)+`<br>What time is it?<span class="sr"> (${digi(h,m)})</span>`,sub:"Đồng hồ chỉ mấy giờ? · What time is it?",o,a:o.indexOf(c),sayAfter:"It's "+c+"."}}
+const patOf=w=>{const ch=[...w];let h=ch.map((c,j)=>c!==" "?j:-1).filter(j=>j>=0);const n=h.length<=4?1:h.length<=7?2:3;h=sh(h).slice(0,n);return ch.map((c,j)=>h.includes(j)?"_":c).join("")};
+const wrItem=(w,fill)=>({t:"write",k:w.k,w:w.w,e:w.e,vi:w.vi,pat:fill?patOf(w.w):""});
+function gramSheetQs(u){const g=u.g,F=g.freq;
+  const suf=g.suf?sh(g.suf).slice(0,5).map(sufItem):[],fq=g.fq&&F?sh(g.fq).slice(0,6).map(f=>fqItem(f,F)):[],tq=g.tq?sh(g.tq).slice(0,8).map(timeItem):[],arr=sh(g.arr).slice(0,F?4:g.tq?6:8).map(arrItem);
+  const mc=sh(g.items).slice(0,30-suf.length-fq.length-tq.length-arr.length).map(mcqItem);return sh(mc.concat(suf,fq,tq)).concat(arr)}
+function testSheetQs(u){const pool=unitW(u.id),A=sh(pool),B=sh(pool),at=(L,i)=>L[i%L.length];const qs=[];
+  const opts=w=>sh([w].concat(sh(pool.filter(x=>x!==w)).slice(0,3)));
+  /* 30 câu: 5 nghe chọn hình, 5 nhìn hình chọn từ, 3 điền chữ, 7 viết từ, 10 ngữ pháp */
+  for(let i=0;i<5;i++){const w=at(A,i),o=opts(w);qs.push({t:"mcq",q:"Nghe và chọn hình đúng",sub:"Listen and choose",o:o.map(x=>x.e),emo:1,a:o.indexOf(w),sayFirst:w.w,k:w.k})}
+  for(let i=5;i<10;i++){const w=at(A,i),o=opts(w);qs.push({t:"mcq",q:'<span style="font-size:80px">'+w.e+"</span>",sub:"Đây là gì? · What is it?",o:o.map(x=>x.w),a:o.indexOf(w),k:w.k})}
+  for(let i=0;i<3;i++)qs.push(wrItem(at(B,i),1));
+  for(let i=3;i<10;i++)qs.push(wrItem(at(B,i),0));
+  sh(u.g.items).slice(0,10).forEach(it=>qs.push(mcqItem(it)));return qs}
+const ansDone=(q,a)=>q.t==="mcq"?a!=null:q.t==="arr"?Array.isArray(a)&&a.length===q.a.length:q.t==="write"?!!(a&&String(a).trim()):false;
+const ansOK=(q,a)=>q.t==="mcq"?a===q.a:q.t==="arr"?Array.isArray(a)&&a.map(i=>q.a[i]).join(" ")===q.a.join(" "):normA(a||"")===normA(q.w);
+const qTxt=q=>q.t==="mcq"?(q.sayFirst?"🎧 Nghe: "+q.sayFirst:plainT(q.q)):q.t==="arr"?"Sắp xếp câu":(q.pat?"Điền chữ: "+q.pat:"Viết từ: "+q.e+" "+q.vi);
+const ansTxt=(q,a)=>a==null||a===""?"(chưa làm)":q.t==="mcq"?q.o[a]:q.t==="arr"?a.map(i=>q.a[i]).join(" "):String(a);
+const rightTxt=q=>q.t==="mcq"?q.o[q.a]:q.t==="arr"?q.a.join(" "):q.w;
+const KIND={g:"Bài tập ngữ pháp",t:"Kiểm tra cuối Unit"};
+function sheet(kind,u){const key=kind+":"+u.id;let D=S.ws[key];
+  if(!D){D=S.ws[key]={sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),qs:kind==="g"?gramSheetQs(u):testSheetQs(u),ans:[],i:0,t:Date.now()};save()}
+  const n=D.qs.length,back=kind==="g"?()=>gram(u):()=>unit(u.id);
+  const cnt=()=>D.qs.filter((q,j)=>ansDone(q,D.ans[j])).length;
+  const touch=()=>{D.t=Date.now();save()};
+  /* prac = bài tập ngữ pháp: chấm ngay từng câu (khen/động viên), không nộp bài, cuối bài tổng kết % */
+  const prac=kind==="g",live=()=>S.ws[key]===D&&V.querySelector(".qgrid");
+  function refresh(){const c=cnt();$("#scnt").textContent=c+"/"+n+" câu";
+    V.querySelectorAll("[data-q]").forEach(b=>{const j=+b.dataset.q,dn=ansDone(D.qs[j],D.ans[j]);b.className="qn"+(dn?(prac&&!ansOK(D.qs[j],D.ans[j])?" bad":" done"):"")+(j===D.i?" cur":"")});
+    const left=D.qs.map((q,j)=>ansDone(q,D.ans[j])?0:j+1).filter(Boolean);
+    $("#subw").innerHTML=left.length?`<p class="note" style="text-align:center">Còn <b>${left.length}</b> câu chưa làm${left.length<=8?" (câu "+left.join(", ")+")":""}. Bài được lưu tự động, Miyon có thể nghỉ rồi lần sau vào làm tiếp.</p>`:prac?`<button class="btn pk big" id="sub">🎉 Xem kết quả</button>`:`<button class="btn pk big" id="sub">📮 Nộp bài</button>`;
+    if(!left.length)$("#sub").onclick=prac?finish:submit}
+  function go(j){if(j<0||j>=n)return;D.i=j;touch();draw(true)}
+  function step(){const nx=[...Array(n).keys()].map(k=>(D.i+1+k)%n).find(j=>!ansDone(D.qs[j],D.ans[j]));if(nx==null)finish();else go(nx)}
+  function judged(r,right){beep(r);if(r){S.stars++;party()}save();const f=$("#fb");f.className="fb "+(r?"r":"w");f.textContent=r?praise():cheer()+" Đáp án đúng: "+right;refresh();
+    const at=D.i;setTimeout(()=>{if(live()&&D.i===at)step()},r?1300:2400)}
+  function finish(){let ok=0;const wr=[];D.qs.forEach((q,j)=>{if(ansOK(q,D.ans[j]))ok++;else wr.push({i:j+1,q:qTxt(q),y:ansTxt(q,D.ans[j]),c:rightTxt(q)})});
+    const pct=Math.round(ok/n*100),bad=n-ok;delete S.ws[key];save();if(pct>=70){party();beep(1)}
+    V.innerHTML=`<div class="card pop" style="margin-top:16px;text-align:center"><div class="pic">${pct>=90?"🏆":pct>=70?"🎉":"🌱"}</div>
+      <h2 style="font-size:32px">${pct>=70?praise():"Miyon cố lên nhé! 💖"}</h2>
+      <p class="score">${pct}<small>%</small></p><p class="q" style="margin-top:0">Miyon làm đúng ${ok}/${n} câu<small>Sai ${bad} câu · ${100-pct}%</small></p>
+      ${pct<70?`<p class="enc">${cheer()}<br>Miyon xem lại phần ngữ pháp rồi làm bài mới nhé, lần sau chắc chắn sẽ giỏi hơn! 🌈</p>`:pct<100?`<p class="enc">Chỉ còn ${bad} câu sai thôi, Miyon xem lại bên dưới nhé! ✨</p>`:`<p class="enc">Đúng hết 100%! Ba mẹ tự hào về Miyon lắm! 🥰</p>`}
+      <div class="ctr"><button class="btn" id="ag">↻ Làm bài mới</button><button class="btn alt" id="bk">← Ngữ pháp</button></div></div>
+      ${wr.length?`<div class="card" style="margin-top:14px"><h3 style="font-size:22px">Các câu Miyon làm sai</h3><div class="rlist">${wr.map(x=>`<div class="ritem no"><b>Câu ${x.i}</b> <span>${esc(x.q)}</span><div>Miyon: <b>${esc(x.y)}</b> · Đáp án: <b class="good">${esc(x.c)}</b></div></div>`).join("")}</div></div>`:""}`;
+    $("#bk").onclick=()=>gram(u);$("#ag").onclick=()=>sheet(kind,u);scrollTo(0,0)}
+  function draw(speak){const q=D.qs[D.i],a=D.ans[D.i];
+    let body="";
+    const lock=prac&&ansDone(q,a),okA=lock&&ansOK(q,a);
+    if(q.t==="mcq")body=`<p class="q">${q.q}<small>${q.sub}${q.sayFirst?' · <button class="chip" id="rp">🔊 Nghe lại</button>':""}</small></p><div class="opts">${q.o.map((o,j)=>`<button class="opt${q.emo?" emo":""}${lock?(j===q.a?" r":j===a?" w":""):a===j?" sel":""}" data-j="${j}" ${lock?"disabled":""}>${o}</button>`).join("")}</div>`;
+    if(q.t==="arr"){const got=Array.isArray(a)?a:[];body=`<p class="q">Sắp xếp thành câu đúng<small>Put the words in order · chạm từ để chọn, chạm lại để gỡ</small></p><div class="sent${lock?(okA?" ok":" no"):""}" id="se">${got.map((id,j)=>`<button class="tok" data-g="${j}" ${lock?"disabled":""}>${q.a[id]}</button>`).join("")||'<span class="sub">…</span>'}</div><div class="tilesL">${q.tk.filter(id=>!got.includes(id)).map(id=>`<button class="tok" data-k="${id}">${q.a[id]}</button>`).join("")}</div>${got.length&&!lock?'<div class="ctr"><button class="btn alt" id="clr">↺ Làm lại câu này</button></div>':""}`}
+    if(prac)body+=`<div class="fb ${lock?(okA?"r":"w"):""}" id="fb">${lock?(okA?"✓ Đúng rồi!":"Đáp án đúng: "+esc(rightTxt(q))):""}</div>`;
+    if(q.t==="write")body=`<div class="wq"><div class="pic" style="margin:0">${q.e}</div><div><div class="vi" style="font-size:22px">${q.vi}</div><button class="say" id="sw" aria-label="Nghe">🔊</button></div></div>
+      <p class="q">${q.pat?"Điền chữ còn thiếu rồi gõ cả từ":"Viết từ tiếng Anh"}<small>${q.pat?`<span class="patt">${q.pat.replace(/ /g,"&nbsp;&nbsp;")}</span>`:"Write the word · "+q.w.replace(/ /g,"").length+" chữ cái"}</small></p>
+      <input class="winp" id="wi" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Gõ ở đây…" value="${esc(a||"")}">`;
+    V.innerHTML=`<div class="head phead"><button class="back" id="bk">← Lưu &amp; thoát</button><h2>${kind==="g"?"Bài tập ngữ pháp":"Kiểm tra cuối Unit"} ${u.id}</h2><span class="pill" id="scnt"></span></div>
+    <div class="qgrid">${D.qs.map((_,j)=>`<button data-q="${j}">${j+1}</button>`).join("")}</div>
+    <div class="card" style="margin-top:12px"><p class="qno">Câu ${D.i+1}/${n}</p>${body}</div>
+    <div class="snav"><button class="btn alt" id="pv" ${D.i?"":"disabled"}>← Câu trước</button><button class="btn" id="nx" ${D.i<n-1?"":"disabled"}>Câu sau →</button></div>
+    <div id="subw" style="margin-top:14px"></div>`;
+    refresh();$("#bk").onclick=back;$("#pv").onclick=()=>go(D.i-1);$("#nx").onclick=()=>go(D.i+1);
+    V.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>go(+b.dataset.q));
+    if(q.t==="mcq"){if(q.sayFirst){if(speak)say(q.sayFirst);$("#rp").onclick=()=>say(q.sayFirst)}
+      if(prac)V.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(D.ans[D.i]!=null)return;const j=+b.dataset.j,r=j===q.a;D.ans[D.i]=j;D.t=Date.now();
+        V.querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add("sel","glow");
+        setTimeout(()=>{b.classList.add(r?"r":"w");if(!r){b.classList.add("shake");V.querySelector(`.opt[data-j="${q.a}"]`).classList.add("r")}},350);
+        judged(r,q.o[q.a]);if(q.sayAfter)say(q.sayAfter)});
+      else V.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const first=D.ans[D.i]==null;D.ans[D.i]=+b.dataset.j;touch();draw(false);V.querySelector(`.opt[data-j="${b.dataset.j}"]`).classList.add("glow");
+        if(first&&D.i<n-1){const at=D.i;setTimeout(()=>{if(D.i===at&&S.ws[key]===D&&V.querySelector(".qgrid"))go(at+1)},650)}})}
+    if(q.t==="arr"&&!(prac&&ansDone(q,a))){const got=Array.isArray(a)?a.slice():[];
+      V.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{got.push(+b.dataset.k);D.ans[D.i]=got;touch();draw(false);
+        if(got.length===q.a.length){const c=q.a.join(" ");say(c);if(prac){const r=ansOK(q,got);$("#se").classList.add(r?"pop":"shake");judged(r,c)}}});
+      V.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{got.splice(+b.dataset.g,1);D.ans[D.i]=got.length?got:null;touch();draw(false)});
+      if($("#clr"))$("#clr").onclick=()=>{D.ans[D.i]=null;touch();draw(false)}}
+    if(q.t==="write"){const inp=$("#wi");$("#sw").onclick=()=>say(q.w);if(speak)say(q.w);
+      inp.oninput=()=>{D.ans[D.i]=inp.value;touch();refresh()};inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(D.i<n-1)go(D.i+1)}}}
+    scrollTo(0,0)}
+  function submit(){const m=document.createElement("div");m.className="modal";
+    m.innerHTML=`<div class="card"><p class="q">Miyon nộp bài nhé? 📮<small>Nộp rồi thì không sửa được nữa đâu nhé con</small></p><div class="ctr"><button class="btn pk" id="y">Nộp bài</button><button class="btn alt" id="n">Xem lại</button></div></div>`;
+    document.body.appendChild(m);m.querySelector("#n").onclick=()=>m.remove();m.querySelector("#y").onclick=()=>{m.remove();grade()}}
+  function grade(){let ok=0;const rows=D.qs.map((q,j)=>{const a=D.ans[j],r=ansOK(q,a);if(r)ok++;if(q.k)mark(q.k,r);return{q:qTxt(q),y:ansTxt(q,a),c:rightTxt(q),r}});
+    const pct=ok/n,st=pct>=.9?3:pct>=.7?2:pct>=.5?1:0,d=new Date(),p=x=>String(x).padStart(2,"0");
+    const res={id:d.getTime()+"-"+Math.random().toString(36).slice(2,6),sid:D.sid,k:kind,u:u.id,ok,n,d:today(),h:p(d.getHours())+":"+p(d.getMinutes()),wrong:rows.map((x,j)=>x.r?null:{i:j+1,q:x.q,y:x.y,c:x.c}).filter(Boolean)};
+    S.stars+=ok;if(kind==="t")S.quiz[u.id]=Math.max(S.quiz[u.id]||0,st);S.results.push(res);delete S.ws[key];save();
+    if(pct>=.7){party();beep(1)}
+    V.innerHTML=`<div class="card pop" style="margin-top:16px;text-align:center"><div class="pic">${pct>=.9?"🏆":pct>=.7?"🎉":"💪"}</div>
+      <h2 style="font-size:32px">${pct>=.7?praise():"Miyon cố lên! Lần sau sẽ giỏi hơn! 💖"}</h2>
+      <p class="score">${ok}<small>/${n}</small></p><p class="q" style="margin-top:0">câu đúng · ${Math.round(pct*100)}%${kind==="t"?"<small>"+(st?"⭐".repeat(st):"Chưa có sao, lần sau cố lên nhé")+"</small>":""}</p>
+      <p class="note">💌 Kết quả đã gửi về Góc phụ huynh.</p>
+      <div class="ctr"><button class="btn" id="ag">↻ Làm bài mới</button><button class="btn alt" id="bk">← Unit ${u.id}</button></div></div>
+      <div class="card" style="margin-top:14px"><h3 style="font-size:22px">Xem lại bài · Review</h3><div class="rlist">${rows.map((x,j)=>`<div class="ritem ${x.r?"ok":"no"}"><b>${x.r?"✓":"✗"} Câu ${j+1}</b> <span>${esc(x.q)}</span><div>Miyon: <b>${esc(x.y)}</b>${x.r?"":` · Đáp án: <b class="good">${esc(x.c)}</b>`}</div></div>`).join("")}</div></div>`;
+    $("#bk").onclick=()=>unit(u.id);$("#ag").onclick=()=>sheet(kind,u);scrollTo(0,0)}
+  draw(true)}
 /* ---------- game runner ---------- */
 let RUNC=0;
 function run(title,qs,back,quizId){let i=0,ok=0;const res=[],rid=++RUNC;
@@ -399,6 +634,19 @@ function run(title,qs,back,quizId){let i=0,ok=0;const res=[],rid=++RUNC;
         V.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{got.push(toks.find(t=>t.id===+b.dataset.k));paint();
           if(got.length===q.a.length){const s=got.map(t=>t.t).join(" "),c=q.a.join(" "),r=s===c;hit(r);$("#se").classList.add(r?"pop":"shake");
             fb(r,r?praise():cheer()+" Câu đúng là: "+c);say(c);V.querySelectorAll(".tok").forEach(x=>x.disabled=true);next(r)}})};paint()}
+    if(q.t==="write"){const w=q.w;let tries=0,shown=0,done=0;
+      shell("",`<div class="wq"><div class="pic" style="margin:0">${w.e}</div><div><div class="vi" style="font-size:22px">${w.vi}</div><button class="say" id="sw" aria-label="Nghe">🔊</button></div></div>
+      <p class="q">Viết từ tiếng Anh<small>Write the word · ${w.w.replace(/ /g,"").length} chữ cái</small></p>
+      <input class="winp" id="wi" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Gõ ở đây…">
+      <p class="whint" id="wh"></p>
+      <div class="ctr"><button class="btn" id="wc">Kiểm tra ✓</button><button class="btn alt" id="hint">💡 Gợi ý</button></div>`);
+      $("#sw").onclick=()=>say(w.w);say(w.w);const inp=$("#wi");setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},50);
+      const go=()=>{if(done)return;const v=normA(inp.value);if(!v){fb(0,"Miyon gõ từ vào ô trước nhé ✏️");return}
+        if(v===normA(w.w)){done=1;inp.classList.add("r","pop");beep(1);party();if(!tries&&!shown){mark(w.k,1);S.stars++}save();fb(1,tries||shown?"Đúng rồi! Miyon nhớ cách viết nhé 💖":praise());say(w.w);next(!tries&&!shown)}
+        else{tries++;if(tries===1)mark(w.k,0);save();beep(0);inp.classList.add("w","shake");setTimeout(()=>inp.classList.remove("w","shake"),600);
+          if(tries>=2){done=1;fb(0,"Từ đúng là: "+w.w+" · Miyon nhớ nhé 🌸");say(w.w);next(0)}else fb(0,cheer())}};
+      $("#wc").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}};
+      $("#hint").onclick=()=>{if(done)return;shown++;if(shown===1)mark(w.k,0);save();const n=Math.min(w.w.length,shown+1);$("#wh").innerHTML=esc(w.w.slice(0,n))+"<span style='opacity:.4'>"+w.w.slice(n).replace(/[^ ]/g,"_")+"</span>";inp.focus()}}
     if(q.t==="speak"){const w=q.w;
       shell(picCard(w),`<p class="q">Miyon nói to từ này nhé<small>Say the word</small></p><div class="word">${w.w}</div><div class="ctr" style="margin:18px 0"><button class="mic" id="mic" aria-label="Bấm để nói">🎤</button></div><div class="heard" id="hd">${dict?"Bấm micro rồi nói":"Máy này chưa nghe được giọng nói. Miyon đọc to, ba mẹ chấm giúp nhé:"}</div>
       <div class="ctr" id="man" ${dict?'style="display:none"':""}><button class="btn ok" id="yes">✓ Đúng rồi</button><button class="btn alt" id="no">↻ Chưa đúng</button></div>`);
@@ -423,12 +671,16 @@ function parent(){const days=[];for(let d=6;d>=0;d--){const x=new Date();x.setDa
   <div class="stats"><div class="stat"><b>${days[6].m} phút</b>học hôm nay</div><div class="stat"><b>${wk} phút</b>7 ngày qua</div><div class="stat"><b>${S.stars}</b>sao đã nhận</div><div class="stat"><b>${seen}/${W.length}</b>từ đã học</div></div>
   <div class="card" style="margin-bottom:14px;border-color:#ffb3d4"><h3 style="font-size:22px">💌 Miyon kể ba mẹ nghe</h3>
   ${(S.diary||[]).length?`<div class="dlist">${S.diary.slice().reverse().map(x=>`<div class="ditem"><div class="dmeta"><b>${esc(x.d.split("-").reverse().join("/"))}</b> · ${esc(x.h)}<button class="dx" data-del="${esc(x.id)}" aria-label="Xóa">✕</button></div><p>${esc(x.t)}</p></div>`).join("")}</div>`:'<p class="sub">Miyon chưa kể gì. Những điều con viết ở trang chủ sẽ hiện ở đây.</p>'}</div>
+  <div class="card" style="margin-bottom:14px;border-color:#c9b0ff"><h3 style="font-size:22px">📝 Kết quả kiểm tra cuối Unit</h3>
+  ${Object.keys(S.ws).some(k=>k[0]==="t")?`<p class="sub" style="margin:4px 0 8px">Đang làm dở: ${Object.entries(S.ws).filter(([k])=>k[0]==="t").map(([k,D])=>`<span class="chip">Unit ${k.split(":")[1]} · ${KIND[k[0]]} ${D.qs.filter((q,j)=>ansDone(q,D.ans[j])).length}/${D.qs.length}</span>`).join(" ")}</p>`:""}
+  ${S.results.length?`<div class="rlist">${S.results.slice().reverse().slice(0,30).map(r=>{const p=Math.round(r.ok/r.n*100);return `<div class="pres"><div class="prow"><span><b>${esc(r.d.split("-").reverse().join("/"))}</b> · ${esc(r.h)}</span><span>Unit ${r.u} · ${KIND[r.k]||""}</span><span class="badge" style="background:${p>=90?"#bff0d1":p>=70?"#fff0b3":p>=50?"#ffe0c2":"#ffd0d6"}">${r.ok}/${r.n} · ${p}%</span></div>
+    ${r.wrong&&r.wrong.length?`<details><summary>Xem ${r.wrong.length} câu sai</summary>${r.wrong.map(x=>`<div class="ritem no"><b>Câu ${x.i}</b> <span>${esc(x.q)}</span><div>Miyon: <b>${esc(x.y)}</b> · Đáp án: <b class="good">${esc(x.c)}</b></div></div>`).join("")}</details>`:'<p class="sub" style="margin:4px 0 0">Đúng hết! 🎉</p>'}</div>`}).join("")}</div>`:'<p class="sub">Miyon chưa nộp bài kiểm tra nào. Bài kiểm tra cuối Unit nộp xong sẽ hiện điểm ở đây.</p>'}</div>
   <div class="row2"><div class="card"><h3 style="font-size:22px">Thời gian học 7 ngày (phút)</h3><div class="days">${days.map(d=>`<div><small>${d.m}</small><span style="height:${d.m/mx*100}%"></span>${d.l}</div>`).join("")}</div></div>
   <div class="card"><h3 style="font-size:22px">Từ Miyon hay sai</h3><div class="chips" style="margin-top:10px">${hl.slice(0,16).map(w=>`<span class="chip">${w.e} ${w.w} ×${S.wd[w.k].x}</span>`).join("")||'<span class="sub">Chưa có từ nào.</span>'}</div></div></div>
   <div class="card" style="margin-top:14px"><h3 style="font-size:22px">Giọng đọc tiếng Anh</h3><p class="sub" style="margin:4px 0 10px">4 giọng phát âm chuẩn Mỹ (US): 2 giọng nữ, 2 giọng nam. Mặc định là giọng nữ 1. Chọn giọng rồi bấm Nghe thử.</p>
   <div class="ctr" style="justify-content:flex-start;margin-top:0"><select id="vsel" style="min-height:52px;font:16px Nunito,sans-serif;padding:0 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%"></select><button class="btn" id="vtry">🔊 Nghe thử</button></div></div>
   <div class="card" style="margin-top:14px"><h3 style="font-size:22px">Tiến độ từng Unit</h3><div class="tbl"><table><thead><tr><th>Unit</th><th>Đã học</th><th>Từ đã thuộc</th><th>Kiểm tra</th></tr></thead><tbody>
-  ${U.map(u=>{const ws=unitW(u.id);return `<tr><td>${u.id}. ${u.t}</td><td class="n">${ws.filter(x=>S.seen[x.k]).length}/12</td><td class="n">${ws.filter(x=>S.wd[x.k]&&S.wd[x.k].b>=3).length}/12</td><td>${S.quiz[u.id]?"⭐".repeat(S.quiz[u.id]):"–"}</td></tr>`}).join("")}</tbody></table></div>
+  ${U.map(u=>{const ws=unitW(u.id);return `<tr><td>${u.id}. ${u.t}</td><td class="n">${ws.filter(x=>S.seen[x.k]).length}/${ws.length}</td><td class="n">${ws.filter(x=>S.wd[x.k]&&S.wd[x.k].b>=3).length}/${ws.length}</td><td>${S.quiz[u.id]?"⭐".repeat(S.quiz[u.id]):"–"}</td></tr>`}).join("")}</tbody></table></div>
   <p class="note">"Từ đã thuộc" = làm đúng liên tiếp 3 lần. Từ làm sai tự động vào Hộp từ khó.</p></div>
   <div class="ctr"><button class="btn alt" id="rs">Xóa toàn bộ tiến độ</button></div>`;
   {pickV();const sel=$("#vsel"),vs=usSet();
@@ -441,7 +693,7 @@ function parent(){const days=[];for(let d=6;d>=0;d--){const x=new Date();x.setDa
     $("#vtry").onclick=()=>say("Hello Miyon! I am your English teacher.")}
   $("#relock").onclick=()=>{parUntil=0;home()};
   $("#bk").onclick=home;$("#rs").onclick=()=>{const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="card"><p class="q">Xóa hết sao, thời gian và tiến độ?<small>Không thể hoàn tác.</small></p><div class="ctr"><button class="btn pk" id="y">Xóa</button><button class="btn alt" id="n">Hủy</button></div></div>`;document.body.appendChild(m);
-    m.querySelector("#n").onclick=()=>m.remove();m.querySelector("#y").onclick=()=>{S={stars:0,wd:{},seen:{},quiz:{},time:{},diary:S.diary||[],voice:S.voice};save();m.remove();parent()}};
+    m.querySelector("#n").onclick=()=>m.remove();m.querySelector("#y").onclick=()=>{S={stars:0,wd:{},seen:{},quiz:{},time:{},ws:{},results:[],diary:S.diary||[],voice:S.voice};save();m.remove();parent()}};
   V.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const id=b.dataset.del,m=document.createElement("div");m.className="modal";
     m.innerHTML=`<div class="card"><p class="q">Xóa dòng nhật ký này?<small>Không thể hoàn tác.</small></p><div class="ctr"><button class="btn pk" id="y">Xóa</button><button class="btn alt" id="n">Hủy</button></div></div>`;document.body.appendChild(m);
     m.querySelector("#n").onclick=()=>m.remove();m.querySelector("#y").onclick=()=>{S.diary=(S.diary||[]).filter(x=>x.id!==id);save();m.remove();parent()}})}
