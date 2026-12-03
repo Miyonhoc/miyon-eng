@@ -18,9 +18,28 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background-color:var(--bg);background-image:radial-gradient(circle,color-mix(in srgb,#ff7fb6 22%,transparent) 2.5px,transparent 3px),radial-gradient(circle,color-mix(in srgb,#9b7bff 18%,transparent) 2.5px,transparent 3px);background-size:52px 52px;background-position:0 0,26px 26px;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:12px;background:linear-gradient(135deg,#ffe0ef,#f1e8ff 60%,#e3f4ff);border-radius:32px;padding:20px 24px;color:var(--deep);border:3px solid #ffd0e6}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:6px;background:linear-gradient(135deg,#ffe0ef,#f1e8ff 60%,#e3f4ff);border-radius:32px;padding:20px 24px;color:var(--deep);border:3px solid #ffd0e6}
 .hero h2{font-size:clamp(32px,5vw,46px);color:var(--deep)}.hero .sub{color:#8a5f86}
-.hero svg{width:100%;height:auto;max-height:230px;display:block}
+.hero svg{width:100%;max-width:460px;height:auto;max-height:230px;display:block;margin:0 auto}
+.diary{background:var(--card);border:3px dashed #ffb3d4;border-radius:28px;padding:16px 18px}
+.diary label{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
+.dq-ic{font-size:clamp(28px,4.4vw,36px);line-height:1.1;flex:none}
+.dq{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:clamp(24px,4.2vw,34px);line-height:1.15;background:linear-gradient(90deg,#ff4f9a,#ff8a3d 28%,#c06bff 55%,#3fa9f5 80%,#22b37a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.diary textarea{width:100%;font:17px/1.5 Nunito,sans-serif;color:var(--ink);background:var(--tint);border:2px solid var(--line);border-radius:18px;padding:12px 14px;resize:vertical;min-height:96px}
+.diary textarea:focus{outline:3px solid #ffb3d4;border-color:#ff8cc0}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.dlist{display:grid;gap:10px;margin-top:10px;max-height:420px;overflow-y:auto}
+.ditem{background:var(--tint);border-radius:18px;padding:10px 14px}.ditem p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.dmeta{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:14px}.dx{margin-left:auto;min-width:40px;min-height:40px;border-radius:50%;color:var(--soft)}
+.dots{display:flex;gap:16px;justify-content:center;margin:4px 0}
+.dots i{width:20px;height:20px;border-radius:50%;border:3px solid #ff8cc0}.dots i.on{background:#ff6fae;border-color:#ff6fae}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,76px));gap:14px;justify-content:center;margin-top:6px}
+.key{height:76px;border-radius:50%;background:var(--tint);color:var(--ink);font:800 30px "Baloo 2",Nunito,sans-serif;box-shadow:0 5px 0 var(--line)}
+.lockic{font-size:60px;line-height:1.1}
+@media (max-height:760px){.pad{grid-template-columns:repeat(3,minmax(0,58px));gap:8px 14px}.key{height:58px;font-size:24px}.lockic{font-size:30px}.lockcard{margin-top:6px!important;padding-top:10px!important;padding-bottom:12px!important}.lockcard .q{margin:2px 0}}
+.lockcard .fb{font-size:16px;min-height:0;margin:6px 0}
+@media (max-width:600px){.head.phead h2{order:3;flex:1 1 100%}.phead #relock{margin-left:auto}}
+.key:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
 .cf{position:fixed;left:50%;top:50%;font-size:30px;pointer-events:none;z-index:20;animation:cf 1.1s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.3);opacity:0}}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
@@ -169,7 +188,9 @@ function save(){$("#starN").textContent=S.stars;try{localStorage.setItem("behocm
 function merge(o){if(!o)return;S.stars=Math.max(S.stars,+o.stars||0);
   for(const k in o.wd||{})if(!S.wd[k]||((o.wd[k].r||0)+(o.wd[k].x||0))>((S.wd[k].r||0)+(S.wd[k].x||0)))S.wd[k]=o.wd[k];
   for(const k in o.seen||{})S.seen[k]=1;for(const k in o.quiz||{})S.quiz[k]=Math.max(S.quiz[k]||0,+o.quiz[k]||0);
-  for(const k in o.time||{})S.time[k]=Math.max(S.time[k]||0,+o.time[k]||0)}
+  for(const k in o.time||{})S.time[k]=Math.max(S.time[k]||0,+o.time[k]||0);
+  if(Array.isArray(o.diary)){S.diary=S.diary||[];const ids=new Set(S.diary.map(x=>x.id));o.diary.forEach(x=>{if(x&&x.id&&!ids.has(x.id))S.diary.push(x)});S.diary.sort((a,b)=>a.id<b.id?-1:1)}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mark=(k,ok)=>{const s=S.wd[k]||(S.wd[k]={b:0,r:0,x:0});if(ok){s.r++;s.b=Math.min(4,s.b+1)}else{s.x++;s.b=0}};
 const hardList=()=>W.filter(x=>S.wd[x.k]&&S.wd[x.k].x>0&&S.wd[x.k].b<3).sort((a,b)=>S.wd[a.k].b-S.wd[b.k].b||S.wd[b.k].x-S.wd[a.k].x);
 /* sound */
@@ -247,7 +268,9 @@ function home(){
   const hl=hardList().length;
   const arcs=["#ffb3c7","#ffd6a5","#fff1a8","#bdf2d0","#bfe3ff","#d8c6ff"].map((c,j)=>{const r=150-j*17;return `<path d="M${200-r} 205A${r} ${r} 0 0 1 ${200+r} 205" fill="none" stroke="${c}" stroke-width="17" stroke-linecap="round"/>`}).join("");
   const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle cx="0" cy="0" r="22"/><circle cx="26" cy="-10" r="28"/><circle cx="56" cy="0" r="22"/><rect x="0" y="0" width="56" height="22" rx="11"/></g>`;
-  V.innerHTML=`<div class="hero"><div><h2>Hôm nay Miyon đi đâu?</h2><p class="sub">Family and Friends 3 · chọn một Unit để học<br>Where do you want to go today?</p><button class="btn alt" id="spk" style="margin-top:12px">🔊 Thử loa</button><p class="sub" id="spkTip" style="font-size:14px;margin-top:8px"></p></div>
+  V.innerHTML=`<div class="hero"><div class="diary"><label for="dtx"><span class="dq-ic">💌</span> <b class="dq">Hôm nay Miyon có gì vui, con kể với ba mẹ nhé?</b></label>
+  <textarea id="dtx" rows="3" maxlength="1000" placeholder="Con viết ở đây nhé… (viết tiếng Việt hay tiếng Anh đều được)"></textarea>
+  <div class="drow"><span class="sub" id="dmsg"></span><button class="btn pk" id="dsend">Gửi ba mẹ 💖</button></div></div>
   <svg viewBox="0 0 400 220" aria-hidden="true">${arcs}${cloud(22,190,1)}${cloud(318,192,1)}${cloud(250,48,.6)}
   <text x="200" y="208" font-size="86" text-anchor="middle">🐰</text>
   <text x="66" y="70" font-size="26">💖</text><text x="320" y="110" font-size="24">⭐</text><text x="120" y="30" font-size="22">🌸</text><text x="290" y="160" font-size="20">✨</text><text x="40" y="140" font-size="22">🎀</text>
@@ -259,9 +282,29 @@ function home(){
   <button class="tile" id="goPar"><span class="em">👨‍👩‍👧</span><span><b>Góc phụ huynh</b><small>Thời gian học, tiến độ, từ hay sai</small></span></button></div>
   <p class="note">Unit 5, 6, 8: từ vựng do ứng dụng tự soạn theo chủ đề bài, có thể khác vài từ so với sách. Unit 7 theo tài liệu Miyon đang học.</p>`;
   V.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>unit(+b.dataset.u));
-  $("#spk").onclick=()=>{say("Hello Miyon! Let's learn English.");beep(1);
-    $("#spkTip").textContent=("speechSynthesis" in window)?"Không nghe thấy? Tắt chế độ Im lặng (iPhone: gạt nút bên hông; iPad: Trung tâm điều khiển → chuông), tăng âm lượng, rồi bấm lại.":"Trình duyệt này không có giọng đọc. Hãy mở bằng Safari hoặc Chrome."};
-  $("#goHard").onclick=review;$("#goPar").onclick=parent;scrollTo(0,0)}
+  {const tx=$("#dtx");try{tx.value=sessionStorage.getItem("miyonDraft")||""}catch(e){}
+    tx.oninput=()=>{try{sessionStorage.setItem("miyonDraft",tx.value)}catch(e){}};
+    $("#dsend").onclick=()=>{const t=tx.value.trim(),m=$("#dmsg");if(!t){m.textContent="Con viết vài chữ rồi bấm gửi nhé ✏️";return}
+      const d=new Date(),p=n=>String(n).padStart(2,"0");S.diary=S.diary||[];
+      S.diary.push({id:d.getTime()+"-"+Math.random().toString(36).slice(2,6),d:today(),h:p(d.getHours())+":"+p(d.getMinutes()),t:t.slice(0,1000)});save();
+      tx.value="";try{sessionStorage.removeItem("miyonDraft")}catch(e){}beep(1);party();m.textContent="Ba mẹ nhận được rồi! Cảm ơn Miyon đã kể 💖"}}
+  $("#goHard").onclick=review;$("#goPar").onclick=lockPar;scrollTo(0,0)}
+/* Khóa Góc phụ huynh bằng mã 4 số (chỉ là khóa trẻ em; mã lưu dạng băm, không ghi thẳng trong code). Mở khóa giữ 10 phút. */
+const PIN_H="n76y9v";let parUntil=0;
+const pinHash=s=>{let x=5381;for(const ch of "miyon:"+s)x=(((x<<5)+x)^ch.charCodeAt(0))>>>0;return x.toString(36)};
+function lockPar(){if(Date.now()<parUntil)return parent();let v="",busy=0;
+  V.innerHTML=`<div class="head"><button class="back" id="bk">← Trang chủ</button><h2>Góc phụ huynh</h2></div>
+  <div class="card lockcard" style="margin-top:16px;text-align:center;max-width:460px;margin-inline:auto"><div class="lockic">🔒</div><p class="q">Ba mẹ nhập mã 4 số<small>Khu vực dành riêng cho ba mẹ</small></p>
+  <div class="dots" id="dots"></div><div class="fb" id="pfb"></div>
+  <div class="pad">${["1","2","3","4","5","6","7","8","9","","0","⌫"].map(k=>k?`<button class="key" data-k="${k}" aria-label="${k==="⌫"?"Xóa":k}">${k}</button>`:"<span></span>").join("")}</div></div>`;
+  $("#bk").onclick=home;
+  const dots=()=>{$("#dots").innerHTML=[0,1,2,3].map(i=>`<i class="${i<v.length?"on":""}"></i>`).join("")};dots();
+  const press=k=>{if(busy)return;if(v==="")$("#pfb").textContent="";if(k==="⌫")v=v.slice(0,-1);else if(v.length<4)v+=k;dots();
+    if(v.length===4){if(pinHash(v)===PIN_H){parUntil=Date.now()+600000;parent()}
+      else{busy=1;const d=$("#dots");d.classList.add("shake");$("#pfb").className="fb w";$("#pfb").textContent="Mã chưa đúng, ba mẹ thử lại nhé";
+        setTimeout(()=>{if(!$("#dots"))return;v="";busy=0;d.classList.remove("shake");dots()},700)}}};
+  V.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>press(b.dataset.k));
+  document.onkeydown=e=>{if(!$("#dots")){document.onkeydown=null;return}if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("⌫")}}
 function unit(id){const u=U.find(x=>x.id===id);
   const acts=[["learn","🃏","Học từ mới","Learn new words"],["mem","🎴","Lật thẻ tìm cặp","Memory game"],["spell","🔤","Xếp chữ cái","Spell the word"],["fill","✏️","Điền chữ còn thiếu","Missing letters"],["speak","🎤","Nói từ","Say the word"],["gram","🧩","Ngữ pháp: "+u.g.name,"Grammar"],["phon","🎵","Phát âm "+u.p.s,"Phonics"],["quiz","🏆","Kiểm tra cuối Unit","Unit test"]];
   V.innerHTML=`<div class="head"><button class="back" id="bk">← Các Unit</button><h2>Unit ${u.id}: ${u.t}</h2></div><p class="sub">${u.vi}${u.own?" · từ vựng tự soạn theo chủ đề":""}</p>
@@ -376,8 +419,10 @@ function run(title,qs,back,quizId){let i=0,ok=0;const res=[],rid=++RUNC;
 function parent(){const days=[];for(let d=6;d>=0;d--){const x=new Date();x.setDate(x.getDate()-d);const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");days.push({k,l:d?"T"+(x.getDay()?x.getDay()+1:"CN"):"Nay",m:Math.round((S.time[k]||0)/60)})}
   days.forEach(d=>{if(d.l==="TCN")d.l="CN"});const mx=Math.max(10,...days.map(d=>d.m)),wk=days.reduce((a,d)=>a+d.m,0);
   const hl=hardList(),seen=Object.keys(S.seen).length;
-  V.innerHTML=`<div class="head"><button class="back" id="bk">← Trang chủ</button><h2>Góc phụ huynh</h2></div>
+  V.innerHTML=`<div class="head phead"><button class="back" id="bk">← Trang chủ</button><h2>Góc phụ huynh</h2><button class="back" id="relock">🔒 Khóa lại</button></div>
   <div class="stats"><div class="stat"><b>${days[6].m} phút</b>học hôm nay</div><div class="stat"><b>${wk} phút</b>7 ngày qua</div><div class="stat"><b>${S.stars}</b>sao đã nhận</div><div class="stat"><b>${seen}/${W.length}</b>từ đã học</div></div>
+  <div class="card" style="margin-bottom:14px;border-color:#ffb3d4"><h3 style="font-size:22px">💌 Miyon kể ba mẹ nghe</h3>
+  ${(S.diary||[]).length?`<div class="dlist">${S.diary.slice().reverse().map(x=>`<div class="ditem"><div class="dmeta"><b>${esc(x.d.split("-").reverse().join("/"))}</b> · ${esc(x.h)}<button class="dx" data-del="${esc(x.id)}" aria-label="Xóa">✕</button></div><p>${esc(x.t)}</p></div>`).join("")}</div>`:'<p class="sub">Miyon chưa kể gì. Những điều con viết ở trang chủ sẽ hiện ở đây.</p>'}</div>
   <div class="row2"><div class="card"><h3 style="font-size:22px">Thời gian học 7 ngày (phút)</h3><div class="days">${days.map(d=>`<div><small>${d.m}</small><span style="height:${d.m/mx*100}%"></span>${d.l}</div>`).join("")}</div></div>
   <div class="card"><h3 style="font-size:22px">Từ Miyon hay sai</h3><div class="chips" style="margin-top:10px">${hl.slice(0,16).map(w=>`<span class="chip">${w.e} ${w.w} ×${S.wd[w.k].x}</span>`).join("")||'<span class="sub">Chưa có từ nào.</span>'}</div></div></div>
   <div class="card" style="margin-top:14px"><h3 style="font-size:22px">Giọng đọc tiếng Anh</h3><p class="sub" style="margin:4px 0 10px">4 giọng phát âm chuẩn Mỹ (US): 2 giọng nữ, 2 giọng nam. Mặc định là giọng nữ 1. Chọn giọng rồi bấm Nghe thử.</p>
@@ -394,8 +439,12 @@ function parent(){const days=[];for(let d=6;d>=0;d--){const x=new Date();x.setDa
       if(voice&&x.v.name===voice.name)o.selected=true;sel.appendChild(o)});
     sel.onchange=()=>{S.voice=sel.value;save();pickV();say("Hello Miyon! I am your English teacher.")};
     $("#vtry").onclick=()=>say("Hello Miyon! I am your English teacher.")}
+  $("#relock").onclick=()=>{parUntil=0;home()};
   $("#bk").onclick=home;$("#rs").onclick=()=>{const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="card"><p class="q">Xóa hết sao, thời gian và tiến độ?<small>Không thể hoàn tác.</small></p><div class="ctr"><button class="btn pk" id="y">Xóa</button><button class="btn alt" id="n">Hủy</button></div></div>`;document.body.appendChild(m);
-    m.querySelector("#n").onclick=()=>m.remove();m.querySelector("#y").onclick=()=>{S={stars:0,wd:{},seen:{},quiz:{},time:{}};save();m.remove();parent()}}}
+    m.querySelector("#n").onclick=()=>m.remove();m.querySelector("#y").onclick=()=>{S={stars:0,wd:{},seen:{},quiz:{},time:{},diary:S.diary||[],voice:S.voice};save();m.remove();parent()}};
+  V.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const id=b.dataset.del,m=document.createElement("div");m.className="modal";
+    m.innerHTML=`<div class="card"><p class="q">Xóa dòng nhật ký này?<small>Không thể hoàn tác.</small></p><div class="ctr"><button class="btn pk" id="y">Xóa</button><button class="btn alt" id="n">Hủy</button></div></div>`;document.body.appendChild(m);
+    m.querySelector("#n").onclick=()=>m.remove();m.querySelector("#y").onclick=()=>{S.diary=(S.diary||[]).filter(x=>x.id!==id);save();m.remove();parent()}})}
 $("#homeBtn").onclick=home;
 save();home();
 /* platform capabilities, optional */
