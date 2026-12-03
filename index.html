@@ -178,8 +178,18 @@ let voice=null,tts=null,dict=null,AC=null;
 const FEMALE=["Martha","Serena","Kate","Stephanie","Google UK English Female","Microsoft Libby","Microsoft Sonia","Microsoft Hazel","Microsoft Maisie","Samantha","Google US English","Microsoft Aria","Microsoft Jenny","Microsoft Ava","Microsoft Zira","Microsoft Susan","Karen","Moira","Tessa","Fiona","Victoria","Allison","Ava","Susan","Zoe","Nicky"];
 const MALE=/daniel|arthur|oliver|fred|alex|aaron|rishi|gordon|david|mark|george|ryan|guy|thomas|\bmale\b|james|tom|evan|nathan|lee|reed|rocko|grandpa|eddy/i;
 const enVoices=()=>("speechSynthesis" in window?speechSynthesis.getVoices():[]).filter(x=>/^en/i.test(x.lang));
+/* 4 giọng chuẩn US: 2 nữ + 2 nam (tên giọng khác nhau tùy máy) */
+const US_F=["Samantha","Google US English","Microsoft Aria","Microsoft Jenny","Microsoft Ava","Microsoft Michelle","Microsoft Zira","Allison","Ava","Susan","Nicky","Zoe","Victoria","Shelley","Sandy","Flo"];
+const US_M=["Aaron","Microsoft Guy","Microsoft Christopher","Microsoft Eric","Microsoft Andrew","Microsoft Brian","Microsoft Roger","Microsoft Steffan","Microsoft David","Microsoft Mark","Evan","Nathan","Tom","Alex","Fred","Eddy","Reed","Rocko"];
+const NOVEL=/bubbles|bells|zarvox|whisper|good news|bad news|jester|organ|trinoids|cellos|albert|boing|wobble|superstar|junior|ralph|kathy|princess|grandma|grandpa|hysterical|deranged|pipe|bahh/i;
+function usSet(){const v=enVoices().filter(x=>/en[-_]US/i.test(x.lang)&&!NOVEL.test(x.name)),used=new Set();
+  const take=(list,re)=>{const out=[];for(const n of list){if(out.length===2)break;const f=v.find(x=>!used.has(x)&&(x.name===n||x.name.startsWith(n+" ")||x.name.includes(n)));if(f){out.push(f);used.add(f)}}
+    for(const x of v){if(out.length===2)break;if(!used.has(x)&&re.test(x.name)){out.push(x);used.add(x)}}return out};
+  const F=take(US_F,/female|woman/i),M=take(US_M,/(^|[^e])male|\bman\b/i),res=F.map(x=>({v:x,g:"nữ"})).concat(M.map(x=>({v:x,g:"nam"})));
+  for(const x of v){if(res.length>=4)break;if(!used.has(x)){used.add(x);res.push({v:x,g:""})}}return res}
+const shortName=n=>n.replace(/^Microsoft\s+/,"").replace(/\s*[-–(].*$/,"").trim()||n;
 function pickV(){if(!("speechSynthesis" in window))return;const v=enVoices();if(!v.length){voice=null;return}
-  voice=(S.voice&&v.find(x=>x.name===S.voice))||null;
+  const us=usSet();voice=(S.voice&&(us.find(x=>x.v.name===S.voice)||{}).v)||(us.find(x=>x.g==="nữ")||{}).v||(us[0]||{}).v||null;
   for(const n of FEMALE){if(voice)break;voice=v.find(x=>x.name===n||x.name.startsWith(n+" ")||x.name.includes(n))||null}
   voice=voice||v.find(x=>/female/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang)&&!MALE.test(x.name))||v.find(x=>!MALE.test(x.name))||v[0]}
 if("speechSynthesis" in window){pickV();speechSynthesis.onvoiceschanged=pickV}
@@ -370,15 +380,18 @@ function parent(){const days=[];for(let d=6;d>=0;d--){const x=new Date();x.setDa
   <div class="stats"><div class="stat"><b>${days[6].m} phút</b>học hôm nay</div><div class="stat"><b>${wk} phút</b>7 ngày qua</div><div class="stat"><b>${S.stars}</b>sao đã nhận</div><div class="stat"><b>${seen}/${W.length}</b>từ đã học</div></div>
   <div class="row2"><div class="card"><h3 style="font-size:22px">Thời gian học 7 ngày (phút)</h3><div class="days">${days.map(d=>`<div><small>${d.m}</small><span style="height:${d.m/mx*100}%"></span>${d.l}</div>`).join("")}</div></div>
   <div class="card"><h3 style="font-size:22px">Từ Miyon hay sai</h3><div class="chips" style="margin-top:10px">${hl.slice(0,16).map(w=>`<span class="chip">${w.e} ${w.w} ×${S.wd[w.k].x}</span>`).join("")||'<span class="sub">Chưa có từ nào.</span>'}</div></div></div>
-  <div class="card" style="margin-top:14px"><h3 style="font-size:22px">Giọng đọc tiếng Anh</h3><p class="sub" style="margin:4px 0 10px">Web tự chọn giọng nữ. Muốn đổi giọng khác thì chọn ở đây rồi bấm Nghe thử.</p>
+  <div class="card" style="margin-top:14px"><h3 style="font-size:22px">Giọng đọc tiếng Anh</h3><p class="sub" style="margin:4px 0 10px">4 giọng phát âm chuẩn Mỹ (US): 2 giọng nữ, 2 giọng nam. Mặc định là giọng nữ 1. Chọn giọng rồi bấm Nghe thử.</p>
   <div class="ctr" style="justify-content:flex-start;margin-top:0"><select id="vsel" style="min-height:52px;font:16px Nunito,sans-serif;padding:0 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%"></select><button class="btn" id="vtry">🔊 Nghe thử</button></div></div>
   <div class="card" style="margin-top:14px"><h3 style="font-size:22px">Tiến độ từng Unit</h3><div class="tbl"><table><thead><tr><th>Unit</th><th>Đã học</th><th>Từ đã thuộc</th><th>Kiểm tra</th></tr></thead><tbody>
   ${U.map(u=>{const ws=unitW(u.id);return `<tr><td>${u.id}. ${u.t}</td><td class="n">${ws.filter(x=>S.seen[x.k]).length}/12</td><td class="n">${ws.filter(x=>S.wd[x.k]&&S.wd[x.k].b>=3).length}/12</td><td>${S.quiz[u.id]?"⭐".repeat(S.quiz[u.id]):"–"}</td></tr>`}).join("")}</tbody></table></div>
   <p class="note">"Từ đã thuộc" = làm đúng liên tiếp 3 lần. Từ làm sai tự động vào Hộp từ khó.</p></div>
   <div class="ctr"><button class="btn alt" id="rs">Xóa toàn bộ tiến độ</button></div>`;
-  {pickV();const sel=$("#vsel"),vs=enVoices();
-    if(!vs.length){const o=document.createElement("option");o.textContent="Máy này chưa có giọng tiếng Anh";sel.appendChild(o);sel.disabled=true}
-    vs.forEach(x=>{const o=document.createElement("option");o.value=x.name;o.textContent=x.name+" ("+x.lang+")"+(FEMALE.some(n=>x.name.includes(n))||/female/i.test(x.name)?" · nữ":"");if(voice&&x.name===voice.name)o.selected=true;sel.appendChild(o)});
+  {pickV();const sel=$("#vsel"),vs=usSet();
+    if(!vs.length){const o=document.createElement("option");o.textContent=voice?"Máy chưa có giọng US · đang dùng "+shortName(voice.name):"Máy này chưa có giọng tiếng Anh";sel.appendChild(o);sel.disabled=true}
+    const cnt={"nữ":0,"nam":0,"":0};
+    vs.forEach(x=>{const o=document.createElement("option");o.value=x.v.name;cnt[x.g]++;
+      o.textContent=(x.g==="nữ"?"👩 Giọng nữ "+cnt[x.g]:x.g==="nam"?"👨 Giọng nam "+cnt[x.g]:"🔊 Giọng US "+cnt[x.g])+" – "+shortName(x.v.name);
+      if(voice&&x.v.name===voice.name)o.selected=true;sel.appendChild(o)});
     sel.onchange=()=>{S.voice=sel.value;save();pickV();say("Hello Miyon! I am your English teacher.")};
     $("#vtry").onclick=()=>say("Hello Miyon! I am your English teacher.")}
   $("#bk").onclick=home;$("#rs").onclick=()=>{const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="card"><p class="q">Xóa hết sao, thời gian và tiến độ?<small>Không thể hoàn tác.</small></p><div class="ctr"><button class="btn pk" id="y">Xóa</button><button class="btn alt" id="n">Hủy</button></div></div>`;document.body.appendChild(m);
