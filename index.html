@@ -176,8 +176,17 @@ const hardList=()=>W.filter(x=>S.wd[x.k]&&S.wd[x.k].x>0&&S.wd[x.k].b<3).sort((a,
 let voice=null,tts=null,dict=null,AC=null;
 function pickV(){if(!("speechSynthesis" in window))return;const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
 if("speechSynthesis" in window){pickV();speechSynthesis.onvoiceschanged=pickV}
-function say(t){try{if("speechSynthesis" in window&&(voice||!tts)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-GB";u.rate=.85;speechSynthesis.speak(u);return}if(tts)tts.speak(t,{language:"en",rate:.85}).catch(()=>{})}catch(e){}}
-function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.type="sine";const t=AC.currentTime;
+/* iOS Safari: cancel() ngay trước speak() làm mất tiếng; phải giữ tham chiếu utterance; lần phát đầu cần nằm trong thao tác chạm */
+let lastU=null;
+function say(t){try{if("speechSynthesis" in window&&(voice||!tts)){const ss=speechSynthesis;if(!voice)pickV();
+    const go=()=>{const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-US";u.rate=.85;u.volume=1;lastU=u;try{ss.resume()}catch(e){}ss.speak(u)};
+    if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,150)}else go();return}
+  if(tts)tts.speak(t,{language:"en",rate:.85}).catch(()=>{})}catch(e){}}
+let unlocked=false;
+function unlockAudio(){if(unlocked)return;unlocked=true;try{if("speechSynthesis" in window&&!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(" ");u.volume=0;lastU=u;speechSynthesis.speak(u)}}catch(e){}
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
+addEventListener("touchend",unlockAudio,{passive:true});addEventListener("click",unlockAudio);
+function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.type="sine";const t=AC.currentTime;
   if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(990,t+.1)}else{o.frequency.setValueAtTime(220,t)}g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.32)}catch(e){}}
 function party(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}
   const em=["🌸","💖","⭐","🎀","🌈","✨","🦋","🍭"];for(let n=0;n<14;n++){const s=document.createElement("span");s.className="cf";s.textContent=em[n%em.length];
@@ -217,7 +226,7 @@ function home(){
   const hl=hardList().length;
   const arcs=["#ffb3c7","#ffd6a5","#fff1a8","#bdf2d0","#bfe3ff","#d8c6ff"].map((c,j)=>{const r=150-j*17;return `<path d="M${200-r} 205A${r} ${r} 0 0 1 ${200+r} 205" fill="none" stroke="${c}" stroke-width="17" stroke-linecap="round"/>`}).join("");
   const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle cx="0" cy="0" r="22"/><circle cx="26" cy="-10" r="28"/><circle cx="56" cy="0" r="22"/><rect x="0" y="0" width="56" height="22" rx="11"/></g>`;
-  V.innerHTML=`<div class="hero"><div><h2>Hôm nay Miyon đi đâu?</h2><p class="sub">Family and Friends 3 · chọn một Unit để học<br>Where do you want to go today?</p></div>
+  V.innerHTML=`<div class="hero"><div><h2>Hôm nay Miyon đi đâu?</h2><p class="sub">Family and Friends 3 · chọn một Unit để học<br>Where do you want to go today?</p><button class="btn alt" id="spk" style="margin-top:12px">🔊 Thử loa</button><p class="sub" id="spkTip" style="font-size:14px;margin-top:8px"></p></div>
   <svg viewBox="0 0 400 220" aria-hidden="true">${arcs}${cloud(22,190,1)}${cloud(318,192,1)}${cloud(250,48,.6)}
   <text x="200" y="208" font-size="86" text-anchor="middle">🐰</text>
   <text x="66" y="70" font-size="26">💖</text><text x="320" y="110" font-size="24">⭐</text><text x="120" y="30" font-size="22">🌸</text><text x="290" y="160" font-size="20">✨</text><text x="40" y="140" font-size="22">🎀</text>
@@ -229,6 +238,8 @@ function home(){
   <button class="tile" id="goPar"><span class="em">👨‍👩‍👧</span><span><b>Góc phụ huynh</b><small>Thời gian học, tiến độ, từ hay sai</small></span></button></div>
   <p class="note">Unit 5, 6, 8: từ vựng do ứng dụng tự soạn theo chủ đề bài, có thể khác vài từ so với sách. Unit 7 theo tài liệu Miyon đang học.</p>`;
   V.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>unit(+b.dataset.u));
+  $("#spk").onclick=()=>{say("Hello Miyon! Let's learn English.");beep(1);
+    $("#spkTip").textContent=("speechSynthesis" in window)?"Không nghe thấy? Tắt chế độ Im lặng (iPhone: gạt nút bên hông; iPad: Trung tâm điều khiển → chuông), tăng âm lượng, rồi bấm lại.":"Trình duyệt này không có giọng đọc. Hãy mở bằng Safari hoặc Chrome."};
   $("#goHard").onclick=review;$("#goPar").onclick=parent;scrollTo(0,0)}
 function unit(id){const u=U.find(x=>x.id===id);
   const acts=[["learn","🃏","Học từ mới","Learn new words"],["mem","🎴","Lật thẻ tìm cặp","Memory game"],["spell","🔤","Xếp chữ cái","Spell the word"],["fill","✏️","Điền chữ còn thiếu","Missing letters"],["speak","🎤","Nói từ","Say the word"],["gram","🧩","Ngữ pháp: "+u.g.name,"Grammar"],["phon","🎵","Phát âm "+u.p.s,"Phonics"],["quiz","🏆","Kiểm tra cuối Unit","Unit test"]];
